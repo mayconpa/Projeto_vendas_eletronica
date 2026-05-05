@@ -1,0 +1,53 @@
+<!-- categorias.html — Gerenciamento de categorias de produtos -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<!-- Cabeçalho da seção com botão de ação -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Categorias</h2>
+        <p class="section-subtitle">Organize os produtos por grupo para facilitar a gestão</p>
+    </div>
+    <button class="btn-primary" onclick="window.abrirModalCategoria && window.abrirModalCategoria()"
+        aria-label="Adicionar nova categoria">
+        <span class="material-symbols-rounded">add</span>
+        Nova Categoria
+    </button>
+</div>
+
+<!-- Grade de cards — preenchida dinamicamente pelo Firestore -->
+<div class="cat-grid" id="catGrid">
+    <!-- Estado de carregamento inicial -->
+    <div class="cat-loading" id="catLoading">
+        <span class="material-symbols-rounded loading-spin">sync</span>
+        Carregando categorias...
+    </div>
+</div>
+
+<!-- Tabela resumo por categoria — preenchida dinamicamente -->
+<div class="section-header mt-28">
+    <h3 class="section-title">Resumo por Categoria</h3>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Categoria</th>
+                <th>Produtos</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="catTableBody">
+            <tr>
+                <td colspan="3" class="users-empty-row" style="text-align:center;padding:24px;">
+                    <span class="material-symbols-rounded loading-spin"
+                        style="display:inline-block;font-size:24px;margin-right:8px;vertical-align:middle;">sync</span>
+                    Carregando...
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Container onde o modal será injetado via fetch() -->
+<div id="modalCategoriaContainer"></div>

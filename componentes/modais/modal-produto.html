@@ -1,0 +1,321 @@
+<!--
+  modal-produto.html — Modal de cadastro/edição de produtos
+  Carregado via fetch() pelo script.js.
+-->
+<div class="modal-backdrop" id="modalProdutoBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalProdutoTitulo">
+
+        <!-- ── Cabeçalho ── -->
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">📦</span>
+                <div>
+                    <h2 class="modal-titulo" id="modalProdutoTitulo">Novo Produto</h2>
+                    <p class="modal-subtitulo">Preencha os detalhes do produto</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalProduto" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <!-- ── Formulário ── -->
+        <form class="modal-form" id="formNovoProduto" novalidate>
+
+            <div class="modal-grid">
+                <!-- Código do produto -->
+                <div class="modal-campo col-4">
+                    <label class="modal-label" for="produtoCodigo">
+                        <span class="material-symbols-rounded">tag</span>
+                        Código
+                    </label>
+                    <input type="text" id="produtoCodigo" class="modal-input" placeholder="Gerado..." readonly style="background-color: #f5f5f5; cursor: not-allowed; font-weight: bold; color: var(--green-main);" title="Código gerado automaticamente." />
+                </div>
+
+                <!-- Nome do produto -->
+                <div class="modal-campo col-8">
+                    <label class="modal-label" for="produtoNome">
+                        <span class="material-symbols-rounded">inventory_2</span>
+                        Nome do Produto <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="text" id="produtoNome" class="modal-input" placeholder="Ex: Maçã Gala" maxlength="100"
+                        oninput="this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1)" required />
+                </div>
+
+                <!-- Marca do Produto -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="produtoMarca">
+                        <span class="material-symbols-rounded">branding_watermark</span>
+                        Marca
+                    </label>
+                    <input type="text" id="produtoMarca" class="modal-input" placeholder="Ex: Marca Ouro"
+                        maxlength="100" />
+                </div>
+
+                <!-- Categorias -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label">
+                        <span class="material-symbols-rounded">category</span>
+                        Categorias <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <div id="btnAbrirCategorias" class="modal-input"
+                        style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; height: 44px;">
+                        <span id="textoCategoriasSelecionadas"
+                            style="color: #666; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Selecionar
+                            Categorias</span>
+                        <span class="material-symbols-rounded" style="color: #666;">arrow_drop_down</span>
+                    </div>
+                </div>
+
+                <!-- Unidade de Medida -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="produtoUnidade">
+                        <span class="material-symbols-rounded">straighten</span>
+                        Unidade <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="produtoUnidade" class="modal-input modal-select" required>
+                        <option value="un" selected>Unidade (un) </option>
+                        <option value="kg">Kilograma (kg)</option>
+                        <option value="cx">Caixa (cx)</option>
+                        <option value="dz">Dúzia (dz)</option>
+                        <option value="bdj">Bandeja (bdj)</option>
+                        <option value="mc">Maço (mc)</option>
+                    </select>
+                </div>
+
+                <!-- Quantidade Estoque Restrita -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="produtoQuantidade">
+                        <span class="material-symbols-rounded">inventory</span>
+                        Qtd. Estoque Total <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="number" id="produtoQuantidade" class="modal-input" step="0.001" min="0"
+                        placeholder="0.000" style="background-color: #f5f5f5; cursor: not-allowed;" readonly
+                        title="A inserção de estoque ocorre pela tela do Estoque por Loja." required />
+                </div>
+
+                <!-- Preço de Compra -->
+                <div class="modal-campo col-4">
+                    <label class="modal-label" for="produtoPrecoCompra">
+                        <span class="material-symbols-rounded">shopping_cart</span>
+                        Compra <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="text" inputmode="numeric" id="produtoPrecoCompra" class="modal-input"
+                        placeholder="R$ 0,00" required />
+                </div>
+
+                <!-- Lucro (%) -->
+                <div class="modal-campo col-4">
+                    <label class="modal-label" for="produtoLucro">
+                        <span class="material-symbols-rounded">trending_up</span>
+                        Lucro (%) <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="number" id="produtoLucro" class="modal-input" step="0.1" min="0" placeholder="0"
+                        required />
+                </div>
+
+                <!-- Preço de Venda -->
+                <div class="modal-campo col-4">
+                    <label class="modal-label" for="produtoPrecoVenda">
+                        <span class="material-symbols-rounded">sell</span>
+                        Venda
+                    </label>
+                    <input type="text" inputmode="numeric" id="produtoPrecoVenda" class="modal-input"
+                        placeholder="R$ 0,00" />
+                </div>
+
+                <!-- Fotos do Produto -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label">
+                        <span class="material-symbols-rounded">imagesmode</span>
+                        Fotos do Produto <span class="campo-obrigatorio">(Adicione até 3 imagens)</span>
+                    </label>
+
+                    <div style="display: flex; gap: 16px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;">
+                        <!-- Foto 1 (Capa) -->
+                        <div style="flex: 1; min-width: 130px; max-width: 180px;">
+                            <label class="modal-label"
+                                style="font-size: 11px; margin-bottom: 4px; display: block; text-align: center; color: var(--green-main); font-weight: 700;">1
+                                (Capa)</label>
+                            <div class="upload-area" id="uploadAreaProduto1"
+                                style="min-height: 120px; height: 120px; padding: 8px;">
+                                <img id="fotoPreviewProduto1" class="upload-preview" src="" alt="Preview 1" hidden
+                                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;" />
+                                <div class="upload-placeholder" id="uploadPlaceholderProduto1">
+                                    <span class="material-symbols-rounded upload-icon"
+                                        style="font-size: 24px;">add_photo_alternate</span>
+                                    <p class="upload-texto" style="font-size: 10px;">Capa principal</p>
+                                </div>
+                                <input type="file" id="produtoFoto1" accept="image/png,image/jpeg,image/webp"
+                                    class="upload-input" />
+                            </div>
+                            <div class="upload-progress-bar" id="uploadProgressBarProduto1" hidden>
+                                <div class="upload-progress-fill" id="uploadProgressFillProduto1"></div>
+                            </div>
+                            <p class="upload-status" id="uploadStatusProduto1"
+                                style="font-size: 10px; text-align: center; margin-top: 4px;"></p>
+                        </div>
+
+                        <!-- Foto 2 -->
+                        <div style="flex: 1; min-width: 130px; max-width: 180px;">
+                            <label class="modal-label"
+                                style="font-size: 11px; margin-bottom: 4px; display: block; text-align: center;">Foto
+                                2</label>
+                            <div class="upload-area" id="uploadAreaProduto2"
+                                style="min-height: 120px; height: 120px; padding: 8px;">
+                                <img id="fotoPreviewProduto2" class="upload-preview" src="" alt="Preview 2" hidden
+                                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;" />
+                                <div class="upload-placeholder" id="uploadPlaceholderProduto2">
+                                    <span class="material-symbols-rounded upload-icon"
+                                        style="font-size: 24px;">add_photo_alternate</span>
+                                    <p class="upload-texto" style="font-size: 10px;">Imagem extra</p>
+                                </div>
+                                <input type="file" id="produtoFoto2" accept="image/png,image/jpeg,image/webp"
+                                    class="upload-input" />
+                            </div>
+                            <div class="upload-progress-bar" id="uploadProgressBarProduto2" hidden>
+                                <div class="upload-progress-fill" id="uploadProgressFillProduto2"></div>
+                            </div>
+                            <p class="upload-status" id="uploadStatusProduto2"
+                                style="font-size: 10px; text-align: center; margin-top: 4px;"></p>
+                        </div>
+
+                        <!-- Foto 3 -->
+                        <div style="flex: 1; min-width: 130px; max-width: 180px;">
+                            <label class="modal-label"
+                                style="font-size: 11px; margin-bottom: 4px; display: block; text-align: center;">Foto
+                                3</label>
+                            <div class="upload-area" id="uploadAreaProduto3"
+                                style="min-height: 120px; height: 120px; padding: 8px;">
+                                <img id="fotoPreviewProduto3" class="upload-preview" src="" alt="Preview 3" hidden
+                                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;" />
+                                <div class="upload-placeholder" id="uploadPlaceholderProduto3">
+                                    <span class="material-symbols-rounded upload-icon"
+                                        style="font-size: 24px;">add_photo_alternate</span>
+                                    <p class="upload-texto" style="font-size: 10px;">Imagem extra</p>
+                                </div>
+                                <input type="file" id="produtoFoto3" accept="image/png,image/jpeg,image/webp"
+                                    class="upload-input" />
+                            </div>
+                            <div class="upload-progress-bar" id="uploadProgressBarProduto3" hidden>
+                                <div class="upload-progress-fill" id="uploadProgressFillProduto3"></div>
+                            </div>
+                            <p class="upload-status" id="uploadStatusProduto3"
+                                style="font-size: 10px; text-align: center; margin-top: 4px;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Observação -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="produtoObservacao">
+                        <span class="material-symbols-rounded">description</span>
+                        Observação
+                    </label>
+                    <textarea id="produtoObservacao" class="modal-input"
+                        placeholder="Adicione uma observação sobre o produto..." rows="3"></textarea>
+                </div>
+
+                <!-- Status -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="produtoStatus">
+                        <span class="material-symbols-rounded">toggle_on</span>
+                        Status <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="produtoStatus" class="modal-input modal-select" required>
+                        <option value="Ativo" selected>✅ Ativo</option>
+                        <option value="Inativo">🔴 Inativo</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="modal-feedback" id="modalProdutoFeedback" role="alert" aria-live="polite"></div>
+
+            <!-- Rodapé -->
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarProduto">Cancelar</button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarProduto">
+                    <span class="btn-salvar-icone"><span class="material-symbols-rounded">save</span></span>
+                    <span class="btn-salvar-texto">Salvar Produto</span>
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                            stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Estilos para o Modal de Categorias Interno */
+    .modal-categorias-check-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color, #e0e0e0);
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .modal-categorias-check-item:hover {
+        background: #f9f9f9;
+    }
+
+    .modal-categorias-check-item:last-child {
+        border-bottom: none;
+    }
+
+    .modal-categorias-check-icon {
+        width: 48px;
+        height: 48px;
+        background: #fff;
+        border: 1px solid var(--border-color, #e0e0e0);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 16px;
+        font-size: 24px;
+        color: var(--text-color, #333);
+    }
+
+    .modal-categorias-check-name {
+        flex: 1;
+        font-size: 15px;
+        color: var(--text-color, #333);
+        font-weight: 500;
+    }
+
+    .modal-categorias-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--green-main, #4daf50);
+    }
+</style>
+
+<!-- Modal Interno de Seleção de Categorias -->
+<div class="modal-backdrop" id="modalCategoriasBackdrop" style="z-index: 1010;">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 400px; margin: 20px;">
+        <div class="modal-header" style="justify-content: center; padding-bottom: 8px; border-bottom: none;">
+            <h2 class="modal-titulo" style="font-size: 1.1rem; text-align: center;">Selecionar Categorias</h2>
+        </div>
+
+        <div class="modal-body" style="max-height: 400px; overflow-y: auto; padding: 0 24px 24px 24px;">
+            <div id="listaCategoriasCheck">
+                <!-- Populado via JS -->
+            </div>
+        </div>
+
+        <div class="modal-footer"
+            style="display: flex; gap: 16px; padding: 16px 24px 24px 24px; border-top: 1px solid var(--border-color, #e0e0e0);">
+            <button type="button" class="btn-modal-cancelar" id="btnFecharModalCategorias"
+                style="flex: 1; border-radius: 8px; padding: 12px; margin: 0;">Fechar</button>
+            <button type="button" class="btn-modal-salvar" id="btnSalvarModalCategorias"
+                style="flex: 1; border-radius: 8px; padding: 12px; margin: 0; background: var(--green-main); color: #fff; border: none; font-weight: 600; cursor: pointer;">Salvar</button>
+        </div>
+    </div>
+</div>

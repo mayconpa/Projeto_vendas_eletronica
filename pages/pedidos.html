@@ -1,0 +1,130 @@
+<!-- pedidos.html — Gerenciamento completo de pedidos -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<!-- Cabeçalho com botão de novo pedido -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Pedidos</h2>
+        <p class="section-subtitle">Acompanhe e gerencie todos os pedidos realizados</p>
+    </div>
+    <button class="btn-primary" onclick="alert('Funcionalidade em breve!')" aria-label="Criar novo pedido">
+        <span class="material-symbols-rounded">add</span>
+        Novo Pedido
+    </button>
+</div>
+
+<div class="filter-bar" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:20px; background:var(--surface); padding:16px; border-radius:12px; border:1px solid var(--border);">
+    <div style="display:flex; gap:8px;">
+        <button class="btn-filter-shortcut active" id="btnFiltroHojePed" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:var(--green-main); color:#fff; font-size:13px; font-weight:500; cursor:pointer;">Hoje</button>
+        <button class="btn-filter-shortcut" id="btnFiltroSemanaPed" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text); font-size:13px; font-weight:500; cursor:pointer;">Semana</button>
+        <button class="btn-filter-shortcut" id="btnFiltroMesPed" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text); font-size:13px; font-weight:500; cursor:pointer;">Mês</button>
+    </div>
+    
+    <div style="flex:1;"></div>
+    
+    <div style="display:flex; align-items:center; gap:8px; font-size:13px;">
+        <label for="filtroDataInicioPed" style="font-weight:500;">De:</label>
+        <input type="date" id="filtroDataInicioPed" class="modal-input" style="padding:6px; font-size:13px; width:auto; border-radius:6px; height:auto;">
+        
+        <label for="filtroDataFimPed" style="font-weight:500; margin-left:8px;">Ate:</label>
+        <input type="date" id="filtroDataFimPed" class="modal-input" style="padding:6px; font-size:13px; width:auto; border-radius:6px; height:auto;">
+        
+        <button class="btn-primary" id="btnFiltrarDatasCustomPed" style="padding:6px 12px; font-size:13px; margin-left:4px;">
+            <span class="material-symbols-rounded" style="font-size:18px;">search</span>
+            Buscar
+        </button>
+    </div>
+</div>
+
+<!-- KPIs de pedidos -->
+<div class="grid-4 mb-20">
+
+    <div class="stat-card">
+        <div class="stat-icon amber">📦</div>
+        <div class="stat-info">
+            <span class="stat-label">Total Hoje</span>
+            <span class="stat-value" id="kpi-total-hoje">0</span>
+            <span class="stat-sub" id="kpi-total-hoje-sub">▲ 0 novos</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">🔄</div>
+        <div class="stat-info">
+            <span class="stat-label">Em Preparo</span>
+            <span class="stat-value" id="kpi-preparo">0</span>
+            <span class="stat-sub" id="kpi-preparo-sub">pendentes</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+            <span class="stat-label">Entregues</span>
+            <span class="stat-value" id="kpi-entregues">0</span>
+            <span class="stat-sub" id="kpi-entregues-sub">hoje</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">❌</div>
+        <div class="stat-info">
+            <span class="stat-label">Cancelados</span>
+            <span class="stat-value" id="kpi-cancelados">0</span>
+            <span class="stat-sub" id="kpi-cancelados-sub">▼ 0 vs ontem</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- Filtros rápidos de status -->
+<div class="pedidos-filtros mb-20">
+    <!-- Cada botão de filtro alterna a classe .ativo para destacar o selecionado -->
+    <button class="filtro-btn ativo" data-filtro="todos">Todos (<span id="count-todos">0</span>)</button>
+    <button class="filtro-btn" data-filtro="preparo">Em Preparo (<span id="count-preparo">0</span>)</button>
+    <button class="filtro-btn" data-filtro="caminho">A Caminho (<span id="count-caminho">0</span>)</button>
+    <button class="filtro-btn" data-filtro="entregue">Entregues (<span id="count-entregue">0</span>)</button>
+    <button class="filtro-btn" data-filtro="cancelado">Cancelados (<span id="count-cancelado">0</span>)</button>
+</div>
+
+<!-- Tabela de pedidos -->
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Operador</th>
+                <th>Itens</th>
+                <th>Valor Total</th>
+                <th>Data / Hora</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="pedidosTableBody">
+            <tr>
+                <td colspan="7" class="users-empty-row">
+                    Carregando pedidos...
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Container para o modal de visualizar/editar pedido -->
+<div id="modal-pedido-detalhe" class="modal-backdrop" onclick="if(event.target===this) window.fecharModalPedido()">
+  <div class="modal-box" style="max-width:760px;width:95%;max-height:90vh;display:flex;flex-direction:column;">
+    <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <h3 class="modal-titulo" id="modal-pedido-titulo" style="display:flex;align-items:center;gap:8px;">
+        <span class="material-symbols-rounded" style="color:var(--primary-color);">receipt_long</span>
+        Detalhes do Pedido
+      </h3>
+      <button class="modal-fechar" onclick="window.fecharModalPedido()" aria-label="Fechar">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+    <div id="modal-pedido-body" class="modal-body" style="overflow-y:auto;flex:1;padding:24px;">
+    </div>
+  </div>
+</div>

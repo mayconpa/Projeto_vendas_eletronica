@@ -1,0 +1,41 @@
+<div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <div>
+        <h2 style="font-size: 1.5rem; color: var(--text-color, #333); font-weight: 600;">Controle de Estoque</h2>
+        <p style="color: #666; font-size: 0.9rem; margin-top: 4px;">Gerencie o estoque e movimentações de produtos por loja.</p>
+    </div>
+    
+    <div style="display:flex; gap:16px; align-items:center;">
+        <div style="display:flex; flex-direction:column;">
+            <label for="filtroLojaEstoque" style="font-size:12px; color:#666; margin-bottom:4px; font-weight:500;">Filtrar por Loja</label>
+            <select id="filtroLojaEstoque" class="modal-input modal-select" style="min-width: 200px; padding: 8px 12px; margin:0;">
+                <option value="">Todas as Lojas (Visão Geral)</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="table-container" style="background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Estoque Atual</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="estoqueTableBody">
+            <tr>
+                <td colspan="4" style="text-align: center; padding: 24px; color: #666;">
+                    <div class="spinner" style="border: 3px solid #f3f3f3; border-top: 3px solid var(--green-main); border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                    <p style="margin-top: 12px;">Carregando estoque...</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Containers para Modais de Estoque -->
+<div id="modalMovimentacaoContainer"></div>
+<div id="modalHistoricoEstoqueContainer"></div>
+<div id="modalEstoqueMinimoContainer"></div>

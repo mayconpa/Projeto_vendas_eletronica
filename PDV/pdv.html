@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDV - Ponto de Venda</title>
+  <!-- Fontes do projeto -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="stylesheet" href="pdv.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER DO PDV
+       ============================================================ -->
+  <header class="pdv-header">
+    <div class="pdv-header-left">
+      <div class="pdv-logo">
+        <span>🥦</span>
+        <span>Hortifrut PDV</span>
+      </div>
+    </div>
+    <div class="pdv-header-right">
+      <!-- Relógio atualizado pelo JS a cada segundo -->
+      <div class="pdv-time" id="datetime" style="color: var(--text-muted); font-weight: 500; font-size: 14px;"></div>
+      <!-- Informações do operador (preenchidas pelo JS após autenticação) -->
+      <div class="pdv-user-info">
+        <img id="pdv-user-avatar"
+          src="https://ui-avatars.com/api/?name=PDV&background=3d8b37&color=fff&rounded=true&size=32"
+          alt="Operador" style="border-radius: 50%;">
+        <span id="pdv-user-nome">Carregando...</span>
+      </div>
+      <!-- Botão de retorno ao sistema principal -->
+      <button
+        style="background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex; align-items: center;"
+        title="Sair do PDV" onclick="window.location.href='../index.html'">
+        <span class="material-symbols-rounded">logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ÁREA PRINCIPAL: VITRINE (esquerda) + CARRINHO (direita)
+       ============================================================ -->
+  <main class="pdv-main">
+
+    <!-- ──────────────────────────────────────────
+         PAINEL ESQUERDO — VITRINE DE PRODUTOS
+         ────────────────────────────────────────── -->
+    <section class="pdv-products">
+
+      <!-- Barra de busca de produto por nome -->
+      <div class="pdv-search-bar">
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            placeholder="Buscar produto por nome..."
+            id="searchProduct"
+            autofocus
+            autocomplete="off">
+          <button id="clearSearchBtn" class="clear-search-btn" title="Limpar busca" style="display: none;">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+        <button class="btn" style="background-color: var(--primary-color); color: white; padding: 0 20px;"
+          title="Leitor de código de barras (em breve)">
+          <span class="material-symbols-rounded">barcode_scanner</span>
+        </button>
+      </div>
+
+      <!-- Filtro de Categorias — botões gerados dinamicamente pelo pdv.js -->
+      <div class="pdv-categories">
+        <button class="category-btn active" data-categoria="todos">Todos</button>
+      </div>
+
+      <!-- Grid de Produtos — cards gerados dinamicamente pelo pdv.js -->
+      <div class="products-grid" id="products-grid">
+        <div class="pdv-empty" style="grid-column: 1/-1;">
+          <span class="material-symbols-rounded" style="animation: spin 1s linear infinite;">sync</span>
+          <p>Carregando produtos...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Divisor arrastável para redimensionar os painéis -->
+    <div class="pdv-resize-handle" id="pdv-resize-handle" title="Arrastar para redimensionar">
+      <div class="pdv-resize-grip"></div>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         PAINEL DIREITO — CARRINHO / CUPOM FISCAL
+         ────────────────────────────────────────── -->
+    <aside class="pdv-cart">
+
+      <!-- Cabeçalho do carrinho com número da venda -->
+      <div class="cart-header">
+        <div class="cart-title">
+          <span class="material-symbols-rounded">shopping_cart</span>
+          Cupom Fiscal
+        </div>
+        <!-- Número da venda atualizado pelo JS ao inicializar -->
+        <span id="cart-numero-venda"
+          style="background-color: #f3f4f6; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; color: #4b5563;">
+          Venda #—
+        </span>
+      </div>
+
+      <!-- Lista de itens do carrinho — populada dinamicamente pelo JS -->
+      <div class="cart-items" id="cart-items-list">
+        <!-- Estado inicial: carrinho vazio -->
+        <div class="cart-empty-state" id="cart-empty-state">
+          <span class="material-symbols-rounded">shopping_cart</span>
+          <p>Carrinho vazio</p>
+          <p style="font-size: 12px;">Clique em um produto para adicionar</p>
+        </div>
+      </div>
+
+      <!-- Resumo de totais -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="summary-row">
+          <span>Descontos</span>
+          <span id="cart-desconto" style="color: var(--danger-color);">- R$ 0,00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total a Pagar</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- Botões de ação do carrinho -->
+      <div class="cart-actions">
+        <button class="btn btn-cancel" id="btn-cancelar" title="Cancelar venda e esvaziar carrinho">
+          <span class="material-symbols-rounded">cancel</span>
+          Cancelar
+        </button>
+        <button class="btn btn-customer" id="btn-cliente" title="Vincular cliente à venda (em breve)">
+          <span class="material-symbols-rounded">person_add</span>
+          Cliente
+        </button>
+        <!-- Botão principal: abre o modal de cobrança (atalho F12) -->
+        <button class="btn btn-pay" id="btn-cobrar" title="Finalizar venda — F12">
+          <span class="material-symbols-rounded">payments</span>
+          Cobrar (F12)
+        </button>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ DE ATALHOS DE TECLADO
+       Exibe os atalhos disponíveis no PDV para o operador.
+       ============================================================ -->
+  <footer class="pdv-shortcuts">
+    <button class="shortcut-btn" data-key="ESC" title="Cancelar operação atual">
+      <span class="shortcut-label">Cancelar operação</span>
+      <span class="shortcut-key">ESC</span>
+    </button>
+    <button class="shortcut-btn" data-key="Ctrl+F4" title="Consultar preço de produto">
+      <span class="shortcut-label">Consulta de preços</span>
+      <span class="shortcut-key">Ctrl+F4</span>
+    </button>
+    <button class="shortcut-btn" data-key="F8" title="Aplicar desconto global nos itens" id="shortcut-desconto">
+      <span class="shortcut-label">Desconto</span>
+      <span class="shortcut-key">F8</span>
+    </button>
+    <button class="shortcut-btn" data-key="F9" title="Markup Global" id="shortcut-markup">
+      <span class="shortcut-label">Markup</span>
+      <span class="shortcut-key">F9</span>
+    </button>
+    <button class="shortcut-btn" data-key="F11" title="Abrir gaveta de dinheiro">
+      <span class="shortcut-label">Abrir gaveta</span>
+      <span class="shortcut-key">F11</span>
+    </button>
+    <button class="shortcut-btn" data-key="F1" title="Registrar devolução">
+      <span class="shortcut-label">Devolução</span>
+      <span class="shortcut-key">F1</span>
+    </button>
+    <button class="shortcut-btn" data-key="INS" title="Suprimento e sangria de caixa">
+      <span class="shortcut-label">Suprimento e sangria</span>
+      <span class="shortcut-key">INS</span>
+    </button>
+    <button class="shortcut-btn shortcut-btn--highlight" data-key="F12" title="Finalizar venda — F12" id="shortcut-cobrar">
+      <span class="shortcut-label">Cobrar</span>
+      <span class="shortcut-key">F12</span>
+    </button>
+  </footer>
+
+  <!-- ============================================================
+       MODAL DE CONSULTA DE PRODUTO (F1)
+       Abre com o botão F1 / atalho do rodapé.
+       Permite buscar e visualizar detalhes completos do produto.
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-consulta" style="display:none;" role="dialog" aria-modal="true"
+    aria-labelledby="modal-consulta-title">
+    <div class="modal-consulta-card">
+
+      <!-- Cabeçalho -->
+      <div class="modal-consulta-header">
+        <h2 id="modal-consulta-title">
+          <span class="material-symbols-rounded">search</span>
+          Modo consulta produto
+        </h2>
+        <button class="modal-close-btn" id="btn-fechar-consulta" title="Fechar (ESC)">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <!-- Campo de busca -->
+      <div class="modal-consulta-search">
+        <label class="consulta-search-label">Produto:</label>
+        <div class="consulta-search-row">
+          <span class="material-symbols-rounded consulta-search-icon">barcode_scanner</span>
+          <input
+            type="text"
+            id="consulta-input"
+            placeholder="Buscar por nome ou código..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <!-- Resultado da busca -->
+      <div class="consulta-resultado" id="consulta-resultado">
+        <div class="consulta-vazio" id="consulta-vazio">
+          <span class="material-symbols-rounded">inventory_2</span>
+          <p>Digite para buscar um produto</p>
+        </div>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="modal-consulta-actions">
+        <button class="btn btn-pay" id="btn-consulta-adicionar" disabled>
+          <span class="material-symbols-rounded">add_shopping_cart</span>
+          Adicionar no carrinho
+          <span class="shortcut-tag">F1</span>
+        </button>
+        <button class="btn btn-cancel" id="btn-consulta-cancelar">
+          Cancelar
+          <span class="shortcut-tag">Esc</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL DE SELEÇÃO DE CLIENTE
+       Permite buscar e vincular um cliente à venda.
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-selecao-cliente" style="display:none;" role="dialog" aria-modal="true"
+    aria-labelledby="modal-cliente-title">
+    <div class="modal-consulta-card" style="max-width: 600px;">
+
+      <!-- Cabeçalho -->
+      <div class="modal-consulta-header" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
+        <h2 id="modal-cliente-title">
+          <span class="material-symbols-rounded">person_search</span>
+          Vincular Cliente
+        </h2>
+        <button class="modal-close-btn" id="btn-fechar-selecao-cliente" title="Fechar (ESC)">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <!-- Campo de busca -->
+      <div class="modal-consulta-search">
+        <label class="consulta-search-label">Buscar Cliente:</label>
+        <div class="consulta-search-row" style="border-color: #3b82f6;">
+          <span class="material-symbols-rounded consulta-search-icon" style="color: #3b82f6;">search</span>
+          <input
+            type="text"
+            id="busca-cliente-input"
+            placeholder="Digite o nome ou telefone..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <!-- Resultado da busca -->
+      <div class="consulta-resultado" id="resultado-cliente" style="min-height: 250px; display: flex; flex-direction: column;">
+        <div class="consulta-vazio" id="vazio-cliente">
+          <span class="material-symbols-rounded">group</span>
+          <p>Digite para buscar um cliente</p>
+        </div>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="modal-consulta-actions">
+        <button class="btn btn-cancel" id="btn-cancelar-selecao-cliente" style="flex: 1;">
+          Cancelar
+          <span class="shortcut-tag">Esc</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal de Markup Global (F9) -->
+  <div class="modal-overlay" id="modal-markup" style="display:none;" role="dialog" aria-modal="true">
+    <div class="modal-consulta-card" style="max-width: 400px;">
+      <div class="modal-consulta-header" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+        <h2>
+          <span class="material-symbols-rounded">percent</span>
+          Markup Global
+        </h2>
+        <button class="modal-close-btn" id="btn-fechar-markup">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <div class="modal-consulta-search" style="padding: 30px 20px;">
+        <label class="consulta-search-label" style="margin-bottom: 12px; font-size: 14px;">Porcentagem Adicional (%):</label>
+        <div class="consulta-search-row" style="border-color: #8b5cf6; padding: 12px 16px;">
+          <span class="material-symbols-rounded consulta-search-icon" style="color: #8b5cf6; font-size: 26px;">percent</span>
+          <input type="number" id="markup-input" class="markup-input-field" placeholder="Ex: 10" min="0" max="1000" step="0.1" 
+            style="width: 100%; font-size: 22px; font-weight: 700; text-align: center;">
+        </div>
+        <p style="font-size: 13px; color: #6b7280; margin-top: 15px; text-align: center; line-height: 1.4;">
+          Este valor será somado ao preço de venda de todos os produtos do carrinho.
+        </p>
+      </div>
+      <div class="modal-consulta-actions">
+        <button class="btn btn-pay" id="btn-confirmar-markup" style="flex: 1; background: #8b5cf6;">Confirmar (Enter)</button>
+        <button class="btn btn-cancel" id="btn-cancelar-markup">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Cobrança será injetado dinamicamente pelo pdv.js -->
+
+  <!-- type="module" obrigatório para os imports do Firebase SDK (ES Modules) -->
+  <script type="module" src="pdv.js"></script>
+
+</body>
+
+</html>

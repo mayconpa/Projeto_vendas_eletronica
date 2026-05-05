@@ -1,0 +1,55 @@
+<!-- clientes.html — Lista de clientes carregados do Firebase Firestore -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<!-- Cabeçalho com botão que abre o modal de novo cliente -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Clientes</h2>
+        <p class="section-subtitle">Gerenciar carteira de clientes do Hortifrut</p>
+    </div>
+    <!--
+      O onclick chama window.abrirModalCliente(), função exposta
+      pelo modal-cliente.js após o modal ser carregado via fetch().
+    -->
+    <button class="btn-primary" onclick="window.abrirModalCliente?.()" aria-label="Adicionar novo cliente">
+        <span class="material-symbols-rounded">person_add</span>
+        Novo Cliente
+    </button>
+</div>
+
+<!--
+  Usaremos o mesmo grid das lojas, ou uma tabela como a de usuários.
+  Para clientes, exibir cartões fica bom se for nome + endereço rápido, 
+  mas uma tabela como a de usuários pode ser melhor.
+  Como clientes não tem limite exato, card funciona perfeitamente bem:
+-->
+<div class="users-container" style="background:#fff; border-radius:12px; border:1px solid var(--border); overflow:hidden;">
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>E-mail</th>
+          <th>Telefone</th>
+          <th>CPF / CNPJ</th>
+          <th>Endereço</th>
+          <th>Status</th>
+          <th>Data de Cadastro</th>
+          <th style="width: 100px; text-align: center;">Ações</th>
+        </tr>
+      </thead>
+      <!-- Corpo da tabela preenchido dinamicamente pelo script.js -->
+      <tbody id="clientsTableBody">
+        <tr>
+          <td colspan="7" class="users-loading">
+            <span class="material-symbols-rounded loading-spin" style="margin-right: 8px;">sync</span>
+            Carregando clientes...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Contêiner vazio onde o HTML do modal será injetado pelo script.js -->
+<div id="modalClienteContainer"></div>

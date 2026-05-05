@@ -1,0 +1,147 @@
+<!--
+  modal-usuario.html — Componente modal de cadastro de novo usuário
+  Carregado dinamicamente via fetch() pela página usuarios.html.
+  NÃO contém <html>, <head> ou <body>.
+-->
+
+<div class="modal-backdrop" id="modalUsuarioBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalUsuarioTitulo">
+
+        <!-- ── Cabeçalho ── -->
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">👤</span>
+                <div>
+                    <h2 class="modal-titulo" id="modalUsuarioTitulo">Novo Usuário</h2>
+                    <p class="modal-subtitulo">Preencha os dados de acesso do usuário</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalUsuario" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <!-- ── Formulário ── -->
+        <form class="modal-form" id="formNovoUsuario" novalidate>
+
+            <!-- Nome completo -->
+            <div class="modal-campo">
+                <label class="modal-label" for="usuarioNome">
+                    <span class="material-symbols-rounded">badge</span>
+                    Nome completo <span class="campo-obrigatorio">*</span>
+                </label>
+                <input type="text" id="usuarioNome" class="modal-input" placeholder="Ex: Maria Silva" maxlength="80"
+                    oninput="this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1)" required />
+            </div>
+
+            <!-- E-mail -->
+            <div class="modal-campo">
+                <label class="modal-label" for="usuarioEmail">
+                    <span class="material-symbols-rounded">email</span>
+                    E-mail <span class="campo-obrigatorio">*</span>
+                </label>
+                <input type="email" id="usuarioEmail" class="modal-input" placeholder="maria@hortifrut.com" required />
+            </div>
+
+            <!-- Senha -->
+            <div class="modal-campo">
+                <label class="modal-label" for="usuarioSenha">
+                    <span class="material-symbols-rounded">lock</span>
+                    Senha <span class="campo-obrigatorio">*</span>
+                </label>
+                <!-- Wrapper para senha + botão olho -->
+                <div class="input-senha-wrapper">
+                    <input type="password" id="usuarioSenha" class="modal-input" placeholder="Mínimo 6 caracteres"
+                        minlength="6" required />
+                    <button type="button" class="toggle-senha-btn" id="toggleSenhaUsuario"
+                        aria-label="Mostrar ou ocultar senha">
+                        <span class="material-symbols-rounded" id="olhoIconeUsuario">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Linha: Telefone + Loja -->
+            <div class="modal-row-2col">
+
+                <!-- Telefone com máscara -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="usuarioTelefone">
+                        <span class="material-symbols-rounded">phone</span>
+                        Telefone
+                    </label>
+                    <input type="tel" id="usuarioTelefone" class="modal-input" placeholder="(00) 00000-0000"
+                        maxlength="15" inputmode="numeric" />
+                </div>
+
+                <!-- Loja vinculada (select dinâmico do Firestore) -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="usuarioLoja">
+                        <span class="material-symbols-rounded">storefront</span>
+                        Loja
+                    </label>
+                    <!--
+                      As opções são injetadas dinamicamente pelo modal-usuario.js
+                      ao buscar a coleção "lojas" do Firestore.
+                    -->
+                    <select id="usuarioLoja" class="modal-input modal-select">
+                        <option value="">⏳ Carregando lojas...</option>
+                    </select>
+                </div>
+
+            </div><!-- /.modal-row-2col (telefone + loja) -->
+
+            <!-- Linha: Perfil + Status -->
+            <div class="modal-row-2col">
+
+                <!-- Perfil de acesso -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="usuarioPerfil">
+                        <span class="material-symbols-rounded">admin_panel_settings</span>
+                        Perfil <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="usuarioPerfil" class="modal-input modal-select" required>
+                        <option value="operador" selected>👷 Operador</option>
+                        <option value="gerente">📋 Gerente</option>
+                        <option value="admin">⚙️ Administrador</option>
+                    </select>
+                </div>
+
+                <!-- Status -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="usuarioStatus">
+                        <span class="material-symbols-rounded">toggle_on</span>
+                        Status <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="usuarioStatus" class="modal-input modal-select" required>
+                        <option value="ativo" selected>✅ Ativo</option>
+                        <option value="inativo">🔴 Inativo</option>
+                    </select>
+                </div>
+
+            </div><!-- /.modal-row-2col -->
+
+            <!-- Feedback de erro / sucesso -->
+            <div class="modal-feedback" id="modalUsuarioFeedback" role="alert" aria-live="polite"></div>
+
+            <!-- Rodapé com botões -->
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarModalUsuario">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarUsuario">
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">person_add</span>
+                    </span>
+                    <span class="btn-salvar-texto">Criar Usuário</span>
+                    <!-- Spinner circular igual ao modal de loja -->
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                            stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+
+        </form><!-- /#formNovoUsuario -->
+    </div><!-- /.modal-box -->
+</div><!-- /.modal-backdrop -->

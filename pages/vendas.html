@@ -1,0 +1,93 @@
+<!-- vendas.html — Gerenciamento de Vendas -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Vendas</h2>
+        <p class="section-subtitle">Acompanhe o histórico de vendas realizadas</p>
+    </div>
+    <button class="btn-primary" onclick="alert('Funcionalidade em breve!')" aria-label="Nova Venda">
+        <span class="material-symbols-rounded">add</span>
+        Nova Venda
+    </button>
+</div>
+
+<div class="filter-bar" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:20px; background:var(--surface); padding:16px; border-radius:12px; border:1px solid var(--border);">
+    <div style="display:flex; gap:8px;">
+        <button class="btn-filter-shortcut active" id="btnFiltroHoje" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:var(--green-main); color:#fff; font-size:13px; font-weight:500; cursor:pointer;">Hoje</button>
+        <button class="btn-filter-shortcut" id="btnFiltroSemana" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text); font-size:13px; font-weight:500; cursor:pointer;">Semana</button>
+        <button class="btn-filter-shortcut" id="btnFiltroMes" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text); font-size:13px; font-weight:500; cursor:pointer;">Mês</button>
+    </div>
+    
+    <div style="flex:1;"></div>
+    
+    <div style="display:flex; align-items:center; gap:8px; font-size:13px;">
+        <label for="filtroDataInicio" style="font-weight:500;">De:</label>
+        <input type="date" id="filtroDataInicio" class="modal-input" style="padding:6px; font-size:13px; width:auto; border-radius:6px; height:auto;">
+        
+        <label for="filtroDataFim" style="font-weight:500; margin-left:8px;">Ate:</label>
+        <input type="date" id="filtroDataFim" class="modal-input" style="padding:6px; font-size:13px; width:auto; border-radius:6px; height:auto;">
+        
+        <button class="btn-primary" id="btnFiltrarDatasCustom" style="padding:6px 12px; font-size:13px; margin-left:4px;">
+            <span class="material-symbols-rounded" style="font-size:18px;">search</span>
+            Buscar
+        </button>
+    </div>
+</div>
+
+<div class="grid-4 mb-20">
+    <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-rounded">attach_money</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Total Hoje</span>
+            <span class="stat-value" id="statsTotalHoje">R$ 0,00</span>
+            <span class="stat-sub" id="statsTotalHojeSub"></span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon blue"><span class="material-symbols-rounded">shopping_cart</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Vendas Hoje</span>
+            <span class="stat-value" id="statsVendasHoje">0</span>
+            <span class="stat-sub" id="statsVendasHojeSub"></span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon amber"><span class="material-symbols-rounded">trending_up</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Ticket Médio</span>
+            <span class="stat-value" id="statsTicketMedio">R$ 0,00</span>
+            <span class="stat-sub" id="statsTicketMedioSub"></span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple"><span class="material-symbols-rounded">cancel</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Canceladas Hoje</span>
+            <span class="stat-value" id="statsCanceladas">0</span>
+            <span class="stat-sub" id="statsCanceladasSub"></span>
+        </div>
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Código da Venda</th>
+                <th>Cliente</th>
+                <th>Vendedor/Caixa</th>
+                <th>Data e Hora</th>
+                <th>Valor Total</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="vendasTableBody">
+        </tbody>
+    </table>
+</div>
+
+<!-- Container para o modal de visualização de venda -->
+<div id="modalVisualizarVendaContainer"></div>
+
+<!-- Container para o modal de opções de impressão -->
+<div id="modalOpcoesImpressaoContainer"></div>

@@ -1,0 +1,109 @@
+<!-- dashboard.html — Conteúdo interno da página Dashboard -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<div class="section-header">
+    <h2 class="section-title">Visão Geral</h2>
+    <p class="section-subtitle">Resumo de vendas e pedidos do dia</p>
+</div>
+
+<!-- Stat Cards (KPIs) -->
+<div class="grid-4 mb-20">
+
+    <div class="stat-card">
+        <div class="stat-icon green">💰</div>
+        <div class="stat-info">
+            <span class="stat-label">Vendas Hoje</span>
+            <span class="stat-value" id="dash-kpi-vendas-hoje">--</span>
+            <span class="stat-sub" id="dash-kpi-vendas-hoje-sub">carregando...</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon amber">📦</div>
+        <div class="stat-info">
+            <span class="stat-label">Pedidos</span>
+            <span class="stat-value" id="dash-kpi-pedidos">--</span>
+            <span class="stat-sub" id="dash-kpi-pedidos-sub">carregando...</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">🛒</div>
+        <div class="stat-info">
+            <span class="stat-label">Ticket Médio</span>
+            <span class="stat-value" id="dash-kpi-ticket">--</span>
+            <span class="stat-sub" id="dash-kpi-ticket-sub">carregando...</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">🔄</div>
+        <div class="stat-info">
+            <span class="stat-label">Cancelados</span>
+            <span class="stat-value" id="dash-kpi-cancelados">--</span>
+            <span class="stat-sub" id="dash-kpi-cancelados-sub">carregando...</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- Linha principal: tabela + gráfico mini -->
+<div class="grid-2 mt-20">
+
+    <!-- Últimos Pedidos -->
+    <div>
+        <div class="section-header">
+            <h3 class="section-title">Últimos Pedidos</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Cliente</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="dash-ultimos-pedidos">
+                    <tr><td colspan="4" style="text-align:center;padding:12px;color:var(--text-muted);">Carregando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Painel lateral direito -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Vendas por dia (mini gráfico) -->
+        <div class="card">
+            <div class="section-header">
+                <h3 class="section-title">Vendas — Últimos 7 Dias</h3>
+            </div>
+            <div class="mini-bar-chart" id="dash-bar-chart" title="Barras representam volume de vendas diário">
+                <div class="mini-bar" style="height:5%" title="..."></div>
+                <div class="mini-bar" style="height:5%" title="..."></div>
+                <div class="mini-bar" style="height:5%" title="..."></div>
+                <div class="mini-bar" style="height:5%" title="..."></div>
+                <div class="mini-bar" style="height:5%" title="..."></div>
+                <div class="mini-bar" style="height:5%" title="..."></div>
+                <div class="mini-bar highlight" style="height:5%" title="..."></div>
+            </div>
+            <div id="dash-bar-labels"
+                style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-muted)">
+                <span>--</span><span>--</span><span>--</span><span>--</span><span>--</span><span>--</span><span>--</span>
+            </div>
+        </div>
+
+        <!-- Produtos mais vendidos -->
+        <div class="card">
+            <div class="section-header">
+                <h3 class="section-title">Produtos Mais Vendidos</h3>
+            </div>
+            <div id="dash-top-produtos" style="display:flex;flex-direction:column;gap:14px;margin-top:4px;">
+                <p style="color:var(--text-muted);font-size:13px;text-align:center;">Carregando...</p>
+            </div>
+        </div>
+
+    </div>
+</div>

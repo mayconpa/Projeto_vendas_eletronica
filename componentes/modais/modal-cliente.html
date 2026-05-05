@@ -1,0 +1,213 @@
+<!--
+  modal-cliente.html — Componente modal de cadastro de novo cliente
+-->
+
+<div class="modal-backdrop" id="modalClienteBackdrop">
+
+    <div class="modal-box modal-box--wide" role="dialog" aria-modal="true" aria-labelledby="modalClienteTitulo"
+        style="max-width: 800px;">
+
+        <!-- ── Cabeçalho ── -->
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">👤</span>
+                <div>
+                    <h2 class="modal-titulo" id="modalClienteTitulo">Novo Cliente</h2>
+                    <p class="modal-subtitulo">Preencha os dados do cliente</p>
+                </div>
+            </div>
+            <!-- Botão fechar (×) -->
+            <button type="button" class="modal-fechar" id="btnFecharModalCliente" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <!-- ── Corpo: formulário ── -->
+        <form class="modal-form" id="formNovoCliente" novalidate>
+
+            <h3 class="form-section-title"
+                style="margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--text);">Informações Pessoais
+            </h3>
+            <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <!-- Nome -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteNome">
+                        Nome Completo <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="text" id="clienteNome" class="modal-input" placeholder="Ex: João da Silva"
+                        maxlength="80"  required />
+                </div>
+
+                <!-- CPF / CNPJ -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteDocumento">
+                        CPF / CNPJ
+                    </label>
+                    <input type="text" id="clienteDocumento" class="modal-input" placeholder="Ex: 000.000.000-00"
+                        maxlength="20" />
+                </div>
+
+                <!-- E-mail -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteEmail">
+                        E-mail <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="email" id="clienteEmail" class="modal-input" placeholder="Ex: joao@email.com"
+                        maxlength="100" required />
+                </div>
+
+                <!-- Senha -->
+                <div class="modal-campo" id="campoSenhaCliente">
+                    <label class="modal-label" for="clienteSenha">
+                        Senha <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <div class="input-senha-wrapper">
+                        <input type="password" id="clienteSenha" class="modal-input" placeholder="Mínimo 6 caracteres"
+                            minlength="6" />
+                        <button type="button" class="toggle-senha-btn" id="toggleSenhaCliente"
+                            aria-label="Mostrar ou ocultar senha">
+                            <span class="material-symbols-rounded" id="olhoIconeCliente">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Telefone com máscara na hora de colocar (JS) -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteTelefone">
+                        Telefone <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="tel" id="clienteTelefone" class="modal-input" placeholder="(00) 00000-0000"
+                        maxlength="15" inputmode="numeric" required />
+                </div>
+
+                <!-- Status -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteStatus">
+                        Status <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="clienteStatus" class="modal-input modal-select" required>
+                        <option value="Ativo" selected>✅ Ativo</option>
+                        <option value="Inativo">🔴 Inativo</option>
+                    </select>
+                </div>
+
+                <!-- Tipo de Cliente -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteTipo">
+                        Tipo de Cliente <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="clienteTipo" class="modal-input modal-select" required>
+                        <option value="Final" selected>🏠 Final</option>
+                        <option value="Instalador">🔧 Instalador</option>
+                    </select>
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px dashed var(--border); margin: 24px 0;" />
+
+            <h3 class="form-section-title"
+                style="margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--text);">Endereço (Opcional)
+            </h3>
+            <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                <!-- CEP -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteCep">CEP</label>
+                    <input type="text" id="clienteCep" class="modal-input" placeholder="00000-000" maxlength="9"
+                        inputmode="numeric" />
+                </div>
+
+                <!-- Logradouro -->
+                <div class="modal-campo" style="grid-column: span 2;">
+                    <label class="modal-label" for="clienteLogradouro">Logradouro / Rua</label>
+                    <input type="text" id="clienteLogradouro" class="modal-input" placeholder="Ex: Rua das Flores"
+                        maxlength="120" />
+                </div>
+
+                <!-- Número -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteNumero">Número</label>
+                    <input type="text" id="clienteNumero" class="modal-input" placeholder="Ex: 123" maxlength="10" />
+                </div>
+
+                <!-- Complemento -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteComplemento">Complemento</label>
+                    <input type="text" id="clienteComplemento" class="modal-input" placeholder="Ex: Apto 41"
+                        maxlength="50" />
+                </div>
+
+                <!-- Bairro -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteBairro">Bairro</label>
+                    <input type="text" id="clienteBairro" class="modal-input" placeholder="Ex: Centro" maxlength="80" />
+                </div>
+
+                <!-- Cidade -->
+                <div class="modal-campo" style="grid-column: span 2;">
+                    <label class="modal-label" for="clienteCidade">Cidade</label>
+                    <input type="text" id="clienteCidade" class="modal-input" placeholder="Ex: São Paulo"
+                        maxlength="80" />
+                </div>
+
+                <!-- UF / Estado -->
+                <div class="modal-campo">
+                    <label class="modal-label" for="clienteUf">UF</label>
+                    <select id="clienteUf" class="modal-input modal-select">
+                        <option value="">Selecione...</option>
+                        <option value="AC">AC</option>
+                        <option value="AL">AL</option>
+                        <option value="AP">AP</option>
+                        <option value="AM">AM</option>
+                        <option value="BA">BA</option>
+                        <option value="CE">CE</option>
+                        <option value="DF">DF</option>
+                        <option value="ES">ES</option>
+                        <option value="GO">GO</option>
+                        <option value="MA">MA</option>
+                        <option value="MT">MT</option>
+                        <option value="MS">MS</option>
+                        <option value="MG">MG</option>
+                        <option value="PA">PA</option>
+                        <option value="PB">PB</option>
+                        <option value="PR">PR</option>
+                        <option value="PE">PE</option>
+                        <option value="PI">PI</option>
+                        <option value="RJ">RJ</option>
+                        <option value="RN">RN</option>
+                        <option value="RS">RS</option>
+                        <option value="RO">RO</option>
+                        <option value="RR">RR</option>
+                        <option value="SC">SC</option>
+                        <option value="SP">SP</option>
+                        <option value="SE">SE</option>
+                        <option value="TO">TO</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Área de mensagem de erro / sucesso -->
+            <div class="modal-feedback" id="modalClienteFeedback" role="alert" aria-live="polite"></div>
+
+            <!-- Rodapé com botões -->
+            <div class="modal-footer" style="margin-top: 24px;">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarModalCliente">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarCliente">
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">save</span>
+                    </span>
+                    <span class="btn-salvar-texto">Salvar Cliente</span>
+
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                            stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+
+        </form>
+
+    </div><!-- /.modal-box -->
+</div><!-- /.modal-backdrop -->

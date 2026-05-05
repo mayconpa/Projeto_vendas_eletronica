@@ -1,0 +1,41 @@
+<!-- lojas.html — Lista de lojas carregadas do Firebase Firestore -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<!-- Cabeçalho com botão que abre o modal de nova loja -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Lojas Filiais</h2>
+        <p class="section-subtitle">Unidades em operação na rede Hortifrut</p>
+    </div>
+    <!--
+      O onclick chama window.abrirModalLoja(), função exposta
+      pelo modal-loja.js após o modal ser carregado via fetch().
+    -->
+    <button class="btn-primary" onclick="window.abrirModalLoja?.()" aria-label="Adicionar nova loja">
+        <span class="material-symbols-rounded">add</span>
+        Nova Loja
+    </button>
+</div>
+
+<!--
+  Grade de lojas — inicialmente vazia.
+  O script.js chama carregarLojasDoFirestore() após injetar esta página,
+  que preenche este container dinamicamente com os cards do Firestore.
+  Scripts inline em innerHTML não executam, por isso o carregamento
+  fica centralizado no script.js principal.
+-->
+<div class="stores-grid" id="storesGrid">
+
+    <!-- Estado de carregamento: visível enquanto o Firestore responde -->
+    <div class="stores-loading" id="storesLoading">
+        <span class="material-symbols-rounded loading-spin">sync</span>
+        Carregando lojas...
+    </div>
+
+</div>
+
+<!--
+  Contêiner vazio onde o HTML do modal será injetado pelo script.js
+  após a página ser carregada via fetch().
+-->
+<div id="modalLojaContainer"></div>

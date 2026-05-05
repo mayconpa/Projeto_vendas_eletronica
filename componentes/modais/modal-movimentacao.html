@@ -1,0 +1,79 @@
+<!-- componentes/modais/modal-movimentacao.html -->
+<div class="modal-backdrop" id="modalMovimentacaoBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 500px;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">swap_vert</span>
+                <div>
+                    <h2 class="modal-titulo">Movimentação de Estoque</h2>
+                    <p class="modal-subtitulo" id="movimentacaoProdutoNome">Produto: -</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalMovimentacao" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <form class="modal-form" id="formMovimentacao" novalidate>
+            <input type="hidden" id="movimentacaoProdutoId" />
+            
+            <div class="modal-grid">
+                <!-- Loja -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="movimentacaoLojaId">
+                        <span class="material-symbols-rounded">storefront</span>
+                        Loja <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="movimentacaoLojaId" class="modal-input modal-select" required>
+                        <option value="" disabled selected>Selecione uma loja...</option>
+                    </select>
+                </div>
+
+                <!-- Tipo de Movimentação -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="movimentacaoTipo">
+                        <span class="material-symbols-rounded">sync_alt</span>
+                        Tipo <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="movimentacaoTipo" class="modal-input modal-select" required>
+                        <option value="entrada">📥 Entrada (+)</option>
+                        <option value="saida">📤 Saída (-)</option>
+                        <option value="ajuste">⚙️ Ajuste de Saldo</option>
+                    </select>
+                </div>
+
+                <!-- Quantidade -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="movimentacaoQtd">
+                        <span class="material-symbols-rounded">numbers</span>
+                        Quantidade <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="number" id="movimentacaoQtd" class="modal-input" step="0.001" min="0.001" placeholder="Ex: 5" required />
+                </div>
+
+                <!-- Observação / Motivo -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="movimentacaoMotivo">
+                        <span class="material-symbols-rounded">description</span>
+                        Motivo / Observação <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <textarea id="movimentacaoMotivo" class="modal-input" placeholder="Ex: Compra Nota Fiscal Nº 1234, Quebra, Inventário..." rows="3" required></textarea>
+                </div>
+            </div>
+
+            <div class="modal-feedback" id="modalMovimentacaoFeedback" role="alert" aria-live="polite"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarMovimentacao">Cancelar</button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarMovimentacao">
+                    <span class="btn-salvar-icone"><span class="material-symbols-rounded">save</span></span>
+                    <span class="btn-salvar-texto">Registrar Movimentação</span>
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4" stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

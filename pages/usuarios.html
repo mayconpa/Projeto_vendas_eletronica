@@ -1,0 +1,48 @@
+<!-- usuarios.html — Lista de usuários do sistema -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<!-- Cabeçalho com botão de adicionar usuário -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Usuários</h2>
+        <p class="section-subtitle">Gerencie os acessos ao sistema Hortifrut</p>
+    </div>
+    <button class="btn-primary" onclick="window.abrirModalUsuario?.()" aria-label="Adicionar novo usuário">
+        <span class="material-symbols-rounded">person_add</span>
+        Novo Usuário
+    </button>
+</div>
+
+<!--
+  Grade de usuários — preenchida dinamicamente pelo script.js
+  via carregarUsuariosDoFirestore() após a página ser injetada.
+-->
+<div class="users-table-wrapper">
+    <table class="users-table" id="usersTable">
+        <thead>
+            <tr>
+                <th>Usuário</th>
+                <th>E-mail</th>
+                <th>Perfil</th>
+                <th>Loja</th>
+                <th>Status</th>
+                <th>Cadastrado em</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="usersTableBody">
+            <!-- Estado de carregamento enquanto o Firestore responde -->
+            <tr class="users-loading-row" id="usersLoading">
+                <td colspan="7">
+                    <span class="material-symbols-rounded loading-spin">sync</span>
+                    Carregando usuários...
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!--
+  Contêiner vazio onde o HTML do modal de usuário será injetado pelo script.js.
+-->
+<div id="modalUsuarioContainer"></div>

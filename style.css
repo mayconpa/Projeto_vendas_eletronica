@@ -1,0 +1,2528 @@
+/* =====================================================
+   style.css — NexAdmin Universal System
+   Tema: Índigo profissional + slate escuro
+   Layout: Flexbox, SPA com menu lateral fixo
+   ===================================================== */
+
+/* ---------- RESET & VARIÁVEIS ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paleta principal — índigo/azul corporativo */
+  --green-dark:   #1e3a8a;   /* azul-escuro (era verde-escuro) */
+  --green-main:   #3b82f6;   /* azul principal                */
+  --green-light:  #60a5fa;   /* azul claro                    */
+  --green-pale:   #eff6ff;   /* azul pálido (fundos leves)    */
+  --green-accent: #818cf8;   /* índigo accent                 */
+
+  /* Sidebar — slate escuro elegante */
+  --sidebar-bg:     #0f172a;
+  --sidebar-text:   #94a3b8;
+  --sidebar-hover:  rgba(255, 255, 255, 0.06);
+  --sidebar-active: #3b82f6;
+
+  /* Superfícies */
+  --body-bg:  #f1f5f9;
+  --card-bg:  #ffffff;
+  --border:   #e2e8f0;
+
+  /* Tipografia */
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 4px rgba(15, 23, 42, .07);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, .10);
+  --shadow-lg: 0 8px 32px rgba(15, 23, 42, .14);
+
+  /* Dimensões layout */
+  --sidebar-width: 240px;
+  --topbar-height: 64px;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Transição padrão */
+  --transition: 0.22s ease;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--body-bg);
+  color: var(--text-primary);
+}
+
+/* ---------- LAYOUT PRINCIPAL ---------- */
+body {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, .18);
+}
+
+/* Logo */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.logo-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+/* Nav */
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Links de navegação */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  cursor: pointer;
+}
+
+/* Efeito hover */
+.nav-link:hover {
+  background: var(--sidebar-hover);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Link ativo */
+.nav-link.active {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, .40);
+}
+
+.nav-link.active:hover {
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  transform: translateX(0);
+}
+
+.nav-link .material-symbols-rounded {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* Perfil do usuário */
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  margin-top: auto;
+}
+
+/* sidebar user border azul */
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #60a5fa;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* ocupa exatamente a altura da janela */
+  overflow: hidden;
+  /* NÃO scroll aqui — só no content-area abaixo */
+}
+
+/* Topbar */
+.topbar {
+  height: var(--topbar-height);
+  flex-shrink: 0;
+  /* nunca encolhe */
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.current-date {
+  font-size: 13px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* ---------- CAMPO DE BUSCA NA TOPBAR ---------- */
+
+/*
+ * .topbar-search: contêiner do campo de busca na barra superior.
+ * Por padrão é ocultado; o script.js remove a classe --hidden
+ * somente quando a página de Produtos está ativa.
+ */
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--body-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 6px 14px;
+  flex: 1;
+  /* cresce e preenche o espaço entre título e data */
+  max-width: 320px;
+  transition: border-color var(--transition), box-shadow var(--transition),
+    opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Estado oculto: esconde com animação */
+.topbar-search--hidden {
+  opacity: 0;
+  pointer-events: none;
+  /* não captura cliques quando invisível */
+  transform: scaleX(0.92);
+  max-width: 0;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+}
+
+/* Ícone de lupa */
+.topbar-search .search-icon {
+  font-size: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Input de texto */
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  min-width: 0;
+  /* permite encolher em flex */
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Remove o ícone nativo de "x" para uniformidade */
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* Botão de limpar busca (X) criado customizado */
+.btn-clear-search {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 50%;
+  transition: color var(--transition), background var(--transition);
+}
+.btn-clear-search:hover {
+  color: var(--text-primary);
+  background: rgba(0,0,0,0.05);
+}
+.btn-clear-search .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* Foco: destaca a borda em azul */
+.topbar-search:focus-within {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: var(--card-bg);
+}
+
+/* --- Responsivo: campo de busca some no mobile pequeno --- */
+@media (max-width: 480px) {
+  .topbar-search {
+    max-width: 160px;
+  }
+}
+
+
+/* Área de conteúdo */
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  /* scroll fica aqui, longe do topbar */
+  padding: 28px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- LOADING SPINNER ---------- */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 300px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--green-main);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- CARDS GENÉRICOS ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ---------- GRID UTILITÁRIOS ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ---------- STAT CARDS (dashboard) ---------- */
+.stat-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.stat-icon.green {
+  background: #ecfdf5;
+}
+
+.stat-icon.amber {
+  background: #fffbeb;
+}
+
+.stat-icon.blue {
+  background: #eff6ff;
+}
+
+.stat-icon.purple {
+  background: #f5f3ff;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* ---------- SEÇÃO TÍTULO ---------- */
+.section-header {
+  margin-bottom: 20px;
+}
+
+/* Variante com botão de ação à direita */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---------- BOTÃO PRIMÁRIO ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, .35);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, .45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, .3);
+}
+
+.btn-primary .material-symbols-rounded {
+  font-size: 20px;
+}
+
+/* ---------- TABELA PEDIDOS (dashboard) ---------- */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead th {
+  background: var(--green-pale);
+  color: #1e40af;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f0f7ff;
+}
+
+tbody td {
+  padding: 13px 16px;
+  color: var(--text-primary);
+}
+
+/* Badges de status */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.badge-green {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-amber {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.badge-red {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.badge-blue {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+/* ---------- PRODUTOS ---------- */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: #f8faff;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 24px rgba(59, 130, 246, .15);
+  transform: translateY(-4px);
+  border-color: var(--green-main);
+}
+
+.product-img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  padding: 10px;
+  display: block;
+  background: var(--card-bg);
+}
+
+.product-info {
+  padding: 18px 16px;
+  display: flex;
+  background: #f8faff;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.product-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.product-unit {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.product-price {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.product-card-actions {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0;
+  transition: opacity var(--transition);
+  z-index: 10;
+}
+
+.product-card:hover .product-card-actions {
+  opacity: 1;
+}
+
+/* ---------- LOJAS ---------- */
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.store-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.store-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.store-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.store-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.store-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.store-city {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.store-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.store-detail .material-symbols-rounded {
+  font-size: 16px;
+  color: var(--green-main);
+}
+
+.store-stats {
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.store-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.store-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.store-stat-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-main);
+}
+
+/* ---------- CONFIGURAÇÕES ---------- */
+.config-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 400px;
+  text-align: center;
+}
+
+.config-placeholder .material-symbols-rounded {
+  font-size: 72px;
+  color: var(--border);
+}
+
+.config-placeholder h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.config-placeholder p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 340px;
+}
+
+/* ---------- MENSAGEM DE ERRO ---------- */
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 300px;
+  text-align: center;
+}
+
+.error-message .material-symbols-rounded {
+  font-size: 60px;
+  color: #ef5350;
+}
+
+.error-message h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.error-message p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---------- GRÁFICO MINI-BAR (dashboard) ---------- */
+.mini-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 60px;
+}
+
+.mini-bar {
+  flex: 1;
+  background: #dbeafe;
+  border-radius: 4px 4px 0 0;
+  transition: background var(--transition);
+  position: relative;
+  cursor: default;
+}
+
+.mini-bar.highlight {
+  background: var(--green-main);
+}
+
+.mini-bar:hover {
+  background: var(--green-light);
+}
+
+/* ---------- PROGRESS BAR ---------- */
+.progress-bar-wrap {
+  background: var(--border);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ---------- UTILITÁRIOS ---------- */
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mt-28 {
+  margin-top: 28px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-8 {
+  gap: 8px;
+}
+
+.gap-16 {
+  gap: 16px;
+}
+
+/* =====================================================
+   BOTÃO HAMBÚRGUER — oculto no desktop
+   ===================================================== */
+.hamburger {
+  display: none;
+  /* visível apenas em mobile via media query */
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+
+.hamburger:hover {
+  background: #eff6ff;
+}
+
+.hamburger .material-symbols-rounded {
+  font-size: 26px;
+}
+
+/* =====================================================
+   OVERLAY — aparece atrás da sidebar no mobile
+   ===================================================== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99;
+  /* abaixo da sidebar (z-index: 100) */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* =====================================================
+   RESPONSIVIDADE — TABLET (≤ 1024px)
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* Grids de 4 colunas viram 2 */
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Grids de 3 colunas viram 2 */
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =====================================================
+   RESPONSIVIDADE — MOBILE (≤ 768px)
+   ===================================================== */
+@media (max-width: 768px) {
+
+  /* --- Sidebar: off-canvas --- */
+  .sidebar {
+    transform: translateX(-100%);
+    /* escondida por padrão */
+    transition: transform 0.3s ease;
+    z-index: 200;
+  }
+
+  /* Quando o JS adiciona .sidebar-open, desliza para dentro */
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* --- Main content: ocupa tela toda --- */
+  .main-content {
+    margin-left: 0;
+  }
+
+  /* --- Topbar: reduz padding e mostra hambúrguer --- */
+  .topbar {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .page-title {
+    font-size: 16px;
+    flex: 1;
+    /* ocupa espaço disponível entre hambúrguer e data */
+  }
+
+  /* Oculta a data no mobile para economizar espaço */
+  .current-date {
+    display: none;
+  }
+
+  /* --- Content area: menos padding --- */
+  .content-area {
+    padding: 16px;
+  }
+
+  /* --- Grids: coluna única --- */
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Produtos: 2 colunas no mobile --- */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* --- Lojas: coluna única --- */
+  .stores-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Stat cards: menores --- */
+  .stat-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+
+  /* --- Tabela: permite scroll horizontal --- */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 480px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVIDADE — MOBILE PEQUENO (≤ 480px)
+   ===================================================== */
+@media (max-width: 480px) {
+
+  /* Produtos: 1 coluna só em telas muito pequenas */
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Imagem do produto menor */
+  .product-img {
+    height: 120px;
+  }
+
+  /* Stat card: layout vertical */
+  .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Configurações placeholder menor */
+  .config-placeholder .material-symbols-rounded {
+    font-size: 52px;
+  }
+
+  .config-placeholder h2 {
+    font-size: 17px;
+  }
+}
+
+/* =====================================================
+   CATEGORIAS — grade de cards
+   ===================================================== */
+
+/*
+ * .cat-grid: layout em grade responsiva.
+ * auto-fill para adaptar o número de colunas ao espaço disponível.
+ */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  border-radius: var(--card-bg);
+  margin-bottom: 12px;
+}
+
+/* Card individual de categoria */
+.cat-card {
+  background: var(--card-bg);
+  border-radius: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.cat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Ícone circular colorido da categoria */
+.cat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* Informações textuais */
+.cat-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.cat-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Badge de status alinhado à direita */
+.cat-actions {
+  flex-shrink: 0;
+}
+
+/* Responsivo: grade em 1 coluna no mobile */
+@media (max-width: 480px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   PEDIDOS — filtros rápidos de status
+   ===================================================== */
+
+/*
+ * .pedidos-filtros: barra de botões para filtrar pedidos por status.
+ * Usa flex-wrap para não quebrar em telas pequenas.
+ */
+.pedidos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Botão de filtro individual */
+.filtro-btn {
+  padding: 7px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.filtro-btn:hover {
+  border-color: var(--green-main);
+  color: var(--green-main);
+  background: #eff6ff;
+}
+
+/* Estado ativo: fundo azul */
+.filtro-btn.ativo {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, .30);
+}
+
+/* =====================================================
+   LOJAS — estados de carregamento e vazio
+   ===================================================== */
+
+/*
+ * .stores-loading: spinner exibido enquanto o Firestore carrega.
+ * O ícone "sync" gira via animação CSS.
+ */
+.stores-loading {
+  grid-column: 1 / -1;
+  /* ocupa todas as colunas do grid */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 48px 0;
+}
+
+/* Classe reutilizável para girar qualquer ícone Material */
+.loading-spin {
+  animation: spin 1s linear infinite;
+  font-size: 22px;
+  color: var(--green-main);
+}
+
+/*
+ * .stores-empty: mensagem exibida quando a coleção não tem documentos
+ * ou quando ocorre um erro ao carregar.
+ */
+.stores-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stores-empty .material-symbols-rounded {
+  font-size: 48px;
+  color: var(--border);
+  margin-bottom: 8px;
+}
+
+/* =====================================================
+   MODAIS — estilos genéricos reutilizáveis
+   ===================================================== */
+
+/*
+ * .modal-backdrop: overlay escuro que cobre toda a tela.
+ * Por padrão está oculto (display:none).
+ * Quando o JS adiciona .modal-ativo, exibe com animação.
+ */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: backdropEntrada 0.2s ease;
+}
+
+/* Exibido quando o JS adiciona .modal-ativo */
+.modal-backdrop.modal-ativo {
+  display: flex;
+}
+
+@keyframes backdropEntrada {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Caixa do modal ── */
+.modal-box {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalEntrada 0.28s ease;
+}
+
+@keyframes modalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Cabeçalho do modal ── */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.modal-titulo {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.modal-subtitulo {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Botão × fechar */
+.modal-fechar {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition);
+  flex-shrink: 0;
+}
+
+.modal-fechar:hover {
+  background: #fce4ec;
+  color: #e53935;
+}
+
+.modal-fechar .material-symbols-rounded {
+  font-size: 22px;
+}
+
+/* ── Formulário do modal ── */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Sistema de Grid para Modais */
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.col-12 {
+  grid-column: span 12;
+}
+
+.col-6 {
+  grid-column: span 6;
+}
+
+.col-8 {
+  grid-column: span 8;
+}
+
+.col-4 {
+  grid-column: span 4;
+}
+
+/* Grupo label + input */
+.modal-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modal-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modal-label .material-symbols-rounded {
+  font-size: 16px;
+  color: var(--green-main);
+}
+
+/* Asterisco de campo obrigatório */
+.campo-obrigatorio {
+  color: #e53935;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ── Inputs do modal ── */
+.modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--body-bg);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition),
+    background var(--transition);
+}
+#clienteNome{
+   text-transform: capitalize;
+}
+
+.modal-input:focus {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .16);
+  background: var(--card-bg);
+}
+
+.modal-input.input-erro {
+  border-color: #e53935;
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, .12);
+}
+
+.modal-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Select estilizado */
+.modal-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%239dab9a' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+/* ── Linha de horário (dias + horários) ── */
+.horario-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.horario-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.horario-sub-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* "às" entre horários */
+.horario-sep {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding-bottom: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Feedback de erro / sucesso ── */
+.modal-feedback {
+  display: none;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-feedback--error {
+  display: block;
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.modal-feedback--success {
+  display: block;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* ── Rodapé com botões ── */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Botão Cancelar */
+.btn-modal-cancelar {
+  padding: 9px 20px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.btn-modal-cancelar:hover {
+  background: var(--body-bg);
+  border-color: var(--text-muted);
+}
+
+/* Botão Salvar (azul profissional) */
+.btn-modal-salvar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, .30);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-modal-salvar:hover {
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  transform: translateY(-1px);
+}
+
+.btn-modal-salvar .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* ── Responsivo ── */
+@media (max-width: 480px) {
+  .modal-box {
+    max-height: 95vh;
+  }
+
+  .modal-form {
+    padding: 16px;
+  }
+
+  .horario-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .horario-sep {
+    display: none;
+  }
+
+  .horario-grupo {
+    min-width: 100%;
+  }
+
+  /* Grid em coluna única no mobile */
+  .modal-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .col-12,
+  .col-8,
+  .col-6,
+  .col-4 {
+    grid-column: span 1;
+  }
+}
+
+/* =====================================================
+   SPINNER CIRCULAR — Botão Salvar do Modal
+   ===================================================== */
+
+/*
+ * O botão .btn-modal-salvar tem posição relativa para conter
+ * o spinner SVG posicionado sobre o seu conteúdo.
+ */
+.btn-modal-salvar {
+  position: relative;
+  /* permite posicionar o spinner dentro */
+  overflow: hidden;
+  /* garante que o SVG não vaze para fora */
+}
+
+/*
+ * Ícone (save) e texto ficam em um wrapper inline-flex
+ * para que possam ser ocultados juntos com opacity.
+ */
+.btn-salvar-icone,
+.btn-salvar-texto {
+  transition: opacity 0.2s ease;
+}
+
+.btn-salvar-icone {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── SVG do spinner: oculto por padrão ── */
+.btn-circular-spinner {
+  display: none;
+  /* escondido enquanto não está salvando */
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  /* sobrepõe o conteúdo do botão */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spinSvg 1.4s linear infinite;
+}
+
+@keyframes spinSvg {
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Trilha cinza de fundo do círculo */
+.spinner-trilha {
+  stroke: rgba(255, 255, 255, 0.3);
+}
+
+/* Arco branco que gira — efeito "indeterminado" */
+.spinner-arco {
+  stroke: #ffffff;
+  stroke-linecap: round;
+  animation: spinArco 1.4s ease-in-out infinite;
+}
+
+@keyframes spinArco {
+  0% {
+    stroke-dasharray: 1 200;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 100 200;
+    stroke-dashoffset: -24px;
+  }
+
+  100% {
+    stroke-dasharray: 100 200;
+    stroke-dashoffset: -124px;
+  }
+}
+
+/* ── Estado .salvando: mostra spinner, oculta conteúdo ── */
+.btn-modal-salvar.salvando {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.btn-modal-salvar.salvando .btn-salvar-icone,
+.btn-modal-salvar.salvando .btn-salvar-texto {
+  opacity: 0;
+  /* esconde ícone e texto durante o save */
+}
+
+.btn-modal-salvar.salvando .btn-circular-spinner {
+  display: block;
+  /* exibe o spinner */
+}
+
+/* =====================================================
+   USUÁRIOS — tabela, avatar e estados
+   ===================================================== */
+
+/* Wrapper com scroll horizontal em telas pequenas */
+.users-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  margin-top: 4px;
+}
+
+/* Tabela principal */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.users-table thead {
+  background: var(--body-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.users-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.users-table td {
+  padding: 13px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+  background: var(--body-bg);
+  transition: background var(--transition);
+}
+
+/* Célula com avatar + nome */
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+/* Avatar pequeno na tabela */
+.user-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Linha de carregamento / estado vazio */
+.users-loading-row td,
+.users-empty-row {
+  text-align: center;
+  padding: 48px 20px !important;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.users-loading-row .loading-spin,
+.users-empty-row .material-symbols-rounded {
+  display: block;
+  font-size: 36px;
+  margin: 0 auto 8px;
+  color: var(--border);
+}
+
+.users-loading-row .loading-spin {
+  color: var(--green-main);
+  animation: spin 1s linear infinite;
+}
+
+/* ── Badges extras ── */
+.badge-blue {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.badge-gray {
+  background: var(--body-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.badge-red {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+/* ── Modal: linha de 2 colunas ── */
+.modal-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .modal-row-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   INPUT SENHA — wrapper com botão de toggle (olho)
+   ===================================================== */
+
+/*
+ * Envolve o <input type="password"> e o botão de toggle.
+ * O botão é posicionado no canto direito via position:absolute,
+ * e o input recebe padding-right suficiente para não sobrepor o texto.
+ */
+.input-senha-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* O input ocupa toda a largura; dá espaço para o botão à direita */
+.input-senha-wrapper .modal-input {
+  width: 100%;
+  padding-right: 44px;
+  /* espaço reservado para o botão olho */
+}
+
+/* Botão de toggle: posicionado dentro do input, à direita */
+.toggle-senha-btn {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: color var(--transition), background var(--transition);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.toggle-senha-btn:hover {
+  color: var(--green-main);
+  background: #eff6ff;
+}
+
+.toggle-senha-btn .material-symbols-rounded {
+  font-size: 20px;
+}
+
+/* =====================================================
+   TABELA — Botões de ação (Editar / Excluir)
+   ===================================================== */
+
+/* Container dos botões alinhados horizontalmente */
+.table-acoes {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Base dos botões de ação (ícone único) */
+.btn-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform 0.1s;
+  background: transparent;
+}
+
+.btn-acao:hover {
+  transform: scale(1.1);
+}
+
+.btn-acao .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* Editar — ícone azul */
+.btn-acao--editar {
+  color: #1565c0;
+}
+
+.btn-acao--editar:hover {
+  background: #e3f2fd;
+}
+
+/* WhatsApp — ícone verde */
+.btn-acao--whatsapp {
+  color: #25d366;
+}
+
+.btn-acao--whatsapp:hover {
+  background: #e8f5e9;
+}
+
+/* Excluir — ícone vermelho */
+.btn-acao--excluir {
+  color: #c62828;
+}
+
+.btn-acao--excluir:hover {
+  background: #fce4ec;
+}
+
+/* =====================================================
+   MODAL DE EXCLUSÃO — caixa menor e centralizada
+   ===================================================== */
+
+/* Modal menor (confirmações simples) */
+.modal-box--sm {
+  max-width: 400px;
+  text-align: center;
+  padding: 32px 28px;
+}
+
+/* Ícone de alerta grande */
+.excluir-icone-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fce4ec;
+  margin: 0 auto 18px;
+}
+
+.excluir-icone {
+  font-size: 34px;
+  color: #c62828;
+}
+
+/* Título e descrição */
+.excluir-titulo {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.excluir-descricao {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Rodapé centralizado */
+.excluir-footer {
+  justify-content: center;
+}
+
+/* Botão de confirmar exclusão — vermelho */
+.btn-excluir-confirmar {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #c62828;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.btn-excluir-confirmar:hover {
+  background: #b71c1c;
+}
+
+.btn-excluir-confirmar.salvando {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.btn-excluir-confirmar.salvando .btn-salvar-icone,
+.btn-excluir-confirmar.salvando .btn-salvar-texto {
+  opacity: 0;
+}
+
+.btn-excluir-confirmar.salvando .btn-circular-spinner {
+  display: block;
+}
+
+/* =====================================================
+   UPLOAD DE FOTO (modal de categoria)
+   ===================================================== */
+
+/* Área de drop / clique */
+.upload-area {
+  position: relative;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  background: var(--body-bg);
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.upload-area:hover,
+.upload-area.upload-drag {
+  border-color: var(--green-main);
+  background: #eff6ff;
+}
+
+/* Input file oculto sobreposto para capturar cliques na área toda */
+.upload-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Ícone e textos do placeholder */
+.upload-icon {
+  font-size: 36px;
+  color: var(--text-muted);
+}
+
+.upload-texto {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.upload-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Preview da imagem selecionada */
+.upload-preview {
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* Barra de progresso do upload */
+.upload-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.upload-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.upload-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+/* =====================================================
+   CATEGORIAS — imagem no card e loading do grid
+   ===================================================== */
+
+/* Imagem do Storage dentro do .cat-icon */
+.cat-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cat-emoji {
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* Loading / empty do grid de categorias */
+.cat-loading {
+  grid-column: 1 / -1;
+  /* ocupa todas as colunas do grid */
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-loading .material-symbols-rounded {
+  color: var(--border);
+}
+
+/* =====================================================
+   GRID E CARDS DE CATEGORIA
+   ===================================================== */
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.cat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--body-bg);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.cat-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cat-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cat-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Container dos botões dentro do card */
+.cat-card-btns {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  /* Oculto por padrão, aparece no hover */
+  transition: opacity var(--transition);
+}
+
+.cat-card:hover .cat-card-btns {
+  opacity: 1;
+}
+
+/* Ajuste responsivo para telas menores */
+@media (max-width: 600px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grade de produtos com 2 colunas */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-card {
+    border-radius: 12px;
+  }
+
+  .product-img {
+    height: 110px;
+  }
+
+  .product-info {
+    padding: 12px 10px;
+    gap: 4px;
+  }
+
+  .product-name {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+
+  .product-unit {
+    font-size: 11px;
+  }
+
+  .product-price {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  /* Manter ações visíveis ou levemente visíveis no mobile */
+  .product-card-actions {
+    opacity: 0.9;
+    top: 6px;
+    right: 6px;
+  }
+
+  .btn-acao {
+    width: 28px;
+    height: 28px;
+  }
+
+  .btn-acao .material-symbols-rounded {
+    font-size: 18px;
+  }
+}
+
+/* =====================================================
+   CONFIGURAÇÕES — tela de preferências por loja
+   ===================================================== */
+
+/*
+ * .config-loja-selector: barra superior fixa com o select de loja.
+ * Fica separada do conteúdo principal para sempre estar visível.
+ */
+.config-loja-selector {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.config-loja-selector-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/*
+ * .config-content: grid de cards de configuração.
+ * Cada loja tem um único documento em "configuracoes/{lojaId}".
+ * O display é controlado via JS (none/grid) dependendo da loja selecionada.
+ */
+.config-content {
+  display: grid;
+  gap: 20px;
+}
+
+/*
+ * .config-card: cartão individual de cada seção de configuração.
+ * Segue o mesmo visual dos .store-card e .stat-card do sistema.
+ */
+.config-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Cabeçalho do card: ícone + título + subtítulo */
+.config-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--body-bg);
+}
+
+/* Ícone grande no cabeçalho do card */
+.config-card-icon {
+  font-size: 26px;
+  color: var(--green-main);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.config-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.config-card-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Corpo do card: contém os campos de configuração */
+.config-card-body {
+  padding: 24px;
+}
+
+/*
+ * .config-field-hint: texto de ajuda abaixo de um campo.
+ * Usa a mesma cor discreta dos textos secundários do sistema.
+ */
+.config-field-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ── Área de upload do logo ── */
+
+/*
+ * .config-logo-upload-wrap: zona clicável que contém o preview
+ * ou o placeholder do logo da empresa.
+ */
+.config-logo-upload-wrap {
+  position: relative;
+  width: 180px;
+  height: 120px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color var(--transition), background var(--transition);
+  background: var(--body-bg);
+}
+
+.config-logo-upload-wrap:hover {
+  border-color: var(--green-main);
+  background: #eff6ff;
+}
+
+/* Imagem do logo quando já existe */
+.config-logo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+/* Placeholder quando não há logo */
+.config-logo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+/*
+ * .config-empty-state: estado vazio exibido antes do usuário
+ * selecionar uma loja. Reutiliza o visual de stores-empty.
+ */
+.config-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 80px 24px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.config-empty-state .material-symbols-rounded {
+  font-size: 56px;
+  color: var(--border);
+}
+
+/* ── Responsivo: mobile ── */
+@media (max-width: 768px) {
+  .config-loja-selector-inner {
+    gap: 8px;
+  }
+
+  .config-card-header {
+    padding: 16px;
+  }
+
+  .config-card-body {
+    padding: 16px;
+  }
+
+  .config-logo-upload-wrap {
+    width: 140px;
+    height: 100px;
+  }
+}

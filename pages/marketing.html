@@ -1,0 +1,301 @@
+<!-- marketing.html — Tela de Marketing -->
+<!-- Carregado via fetch() pelo script.js -->
+
+<!-- ── Cabeçalho da seção ── -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Marketing</h2>
+        <p class="section-subtitle">Gerencie as promoções, banners e notificações para o aplicativo do cliente</p>
+    </div>
+</div>
+
+<div class="config-content" id="marketingContent" style="display: grid; gap: 24px;">
+
+    <!-- ════════════════════════════════
+         CARD 1 — PRODUTOS EM PROMOÇÃO
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded" style="color: #ff9800;">sell</span>
+            <div>
+                <h3 class="config-card-title">Produtos em Promoção</h3>
+                <p class="config-card-subtitle">Selecione os produtos que ficarão em destaque na tela inicial do app com preço promocional.</p>
+            </div>
+        </div>
+
+        <div class="config-card-body">
+            <!-- Campo de busca de produtos -->
+            <div class="modal-campo col-12" style="margin-bottom: 16px; position: relative;">
+                <label class="modal-label" for="buscaProdutoPromocao">
+                    <span class="material-symbols-rounded">search</span>
+                    Buscar Produto para Promoção
+                </label>
+                <input
+                    type="text"
+                    id="buscaProdutoPromocao"
+                    class="modal-input"
+                    placeholder="Digite o nome do produto..."
+                    autocomplete="off"
+                />
+                <!-- Dropdown de resultados -->
+                <ul id="dropdownBuscaProdutos" class="autocomplete-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; z-index: 99; max-height: 200px; overflow-y: auto; margin-top: 4px; box-shadow: var(--shadow-md); padding: 0; list-style: none;">
+                </ul>
+            </div>
+            
+            <!-- Lista de produtos selecionados -->
+            <div class="table-responsive" style="margin-top: 10px;">
+                <table class="table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Preço Original</th>
+                            <th>Preço Promocional</th>
+                            <th>Início</th>
+                            <th>Fim</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaProdutosPromocao">
+                        <!-- Exemplo de item vazio / estado inicial -->
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">
+                                <span class="material-symbols-rounded" style="font-size: 32px; display: block; margin-bottom: 8px;">inventory_2</span>
+                                Nenhum produto em promoção no momento.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                <button type="button" class="btn-modal-salvar" id="btnSalvarPromocoes">
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">save</span>
+                    </span>
+                    <span class="btn-salvar-texto">Salvar Promoções</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         CARD 2 — BANNER DA TELA INICIAL
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded" style="color: #2196f3;">view_carousel</span>
+            <div>
+                <h3 class="config-card-title">Banner do Aplicativo</h3>
+                <p class="config-card-subtitle">Configure o banner rotativo que será exibido na tela inicial do aplicativo do cliente.</p>
+            </div>
+        </div>
+
+        <div class="config-card-body">
+            <div class="modal-grid" style="gap: 16px;">
+                <!-- Área de upload do Banner -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label">
+                        <span class="material-symbols-rounded">image</span>
+                        Imagem do Banner (Vertical)
+                    </label>
+
+                    <div style="display: flex; gap: 24px; align-items: flex-start;">
+                        <!-- Coluna do Preview (Vertical) -->
+                        <div class="config-logo-upload-wrap" style="width: 250px; height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--border-color); cursor: pointer; background: var(--bg-secondary); overflow: hidden; position: relative; flex-shrink: 0;">
+                            <!-- Preview do Banner -->
+                            <img id="bannerPreview" src="" alt="Preview do banner" style="width: 100%; height: 100%; object-fit: contain;" hidden />
+                            
+                            <!-- Placeholder visível enquanto não há imagem -->
+                            <div id="bannerPlaceholder" style="text-align: center; padding: 20px;">
+                                <span class="material-symbols-rounded" style="font-size: 48px; color: var(--text-muted);">add_photo_alternate</span>
+                                <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">
+                                    Clique para selecionar<br>Formato Retrato (Ex: 1080x1920)
+                                </p>
+                            </div>
+                            <input type="file" id="bannerInput" accept="image/png,image/jpeg,image/webp" style="position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;" />
+                        </div>
+
+                        <!-- Coluna de Configurações do Banner -->
+                        <div style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+                            <div class="modal-campo">
+                                <label class="modal-label" for="statusBanner">
+                                    <span class="material-symbols-rounded">toggle_on</span>
+                                    Status do Banner
+                                </label>
+                                <select id="statusBanner" class="modal-input modal-select">
+                                    <option value="ativo">Ativo (Exibindo no App)</option>
+                                    <option value="inativo">Inativo (Oculto)</option>
+                                </select>
+                            </div>
+
+                            <div class="modal-campo">
+                                <label class="modal-label" for="tituloBanner">Título Interno (Apenas para controle)</label>
+                                <input type="text" id="tituloBanner" class="modal-input" placeholder="Ex: Oferta de Fim de Semana" />
+                            </div>
+                            
+                            <div class="modal-campo">
+                                <label class="modal-label" for="linkBanner">Link/Ação ao Clicar (Opcional)</label>
+                                <input type="text" id="linkBanner" class="modal-input" placeholder="Ex: /categoria/frutas" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                <button type="button" class="btn-modal-salvar" id="btnSalvarBanner">
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">publish</span>
+                    </span>
+                    <span class="btn-salvar-texto">Publicar Banner</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         CARD 3 — NOTIFICAÇÕES PUSH (FIREBASE)
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded" style="color: #f44336;">notifications_active</span>
+            <div>
+                <h3 class="config-card-title">Notificações Push (App)</h3>
+                <p class="config-card-subtitle">Envie mensagens e alertas diretamente para o celular dos seus clientes.</p>
+            </div>
+        </div>
+
+        <div class="config-card-body">
+            <div class="modal-grid" style="gap: 16px;">
+                <!-- Título da Notificação -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="tituloNotificacao">
+                        <span class="material-symbols-rounded">title</span>
+                        Título da Notificação
+                    </label>
+                    <input
+                        type="text"
+                        id="tituloNotificacao"
+                        class="modal-input"
+                        placeholder="Ex: Chegou fresquinho! 🍎"
+                        maxlength="60"
+                    />
+                </div>
+
+                <!-- Mensagem / Corpo da Notificação -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="mensagemNotificacao">
+                        <span class="material-symbols-rounded">chat</span>
+                        Mensagem
+                    </label>
+                    <textarea
+                        id="mensagemNotificacao"
+                        class="modal-input"
+                        rows="3"
+                        placeholder="Ex: Aproveite nossa promoção de maçãs galas hoje!"
+                        style="resize: vertical; min-height: 80px;"
+                    ></textarea>
+                </div>
+                
+                <!-- Público Alvo -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="publicoAlvoNotificacao">
+                        <span class="material-symbols-rounded">group</span>
+                        Público Alvo
+                    </label>
+                    <select id="publicoAlvoNotificacao" class="modal-input modal-select">
+                        <option value="todos">Todos os Clientes (App)</option>
+                        <option value="ativos">Clientes Ativos (Compraram nos últimos 30 dias)</option>
+                        <option value="inativos">Clientes Inativos</option>
+                        <option value="especifico">Cliente Específico...</option>
+                    </select>
+                </div>
+
+                <!-- Ação / Rota da Notificação -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="acaoNotificacao">
+                        <span class="material-symbols-rounded">ads_click</span>
+                        Ação ao Clicar (Caminho)
+                    </label>
+                    <select id="acaoNotificacao" class="modal-input modal-select">
+                        <option value="/">Abrir App (Início)</option>
+                        <option value="/produtos">Abrir Loja / Produtos</option>
+                        <option value="/pedidos">Abrir Meus Pedidos</option>
+                        <option value="custom">Link / Caminho Específico...</option>
+                    </select>
+                </div>
+
+                <!-- Campo Cliente Específico (Oculto) -->
+                <div class="modal-campo col-12" id="divClienteEspecificoNotificacao" style="display: none;">
+                    <label class="modal-label" for="buscaClienteNotificacao">
+                        <span class="material-symbols-rounded">person_search</span>
+                        Buscar Cliente Específico
+                    </label>
+                    <div style="position: relative;">
+                        <input type="text" id="buscaClienteNotificacao" class="modal-input" placeholder="Digite o nome ou número de celular..." autocomplete="off">
+                        <input type="hidden" id="clienteNotificacaoToken">
+                        <div id="listaClientesNotificacao" class="autocomplete-lista" style="display: none; max-height: 200px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+
+                <!-- Campo Caminho Customizado (Oculto) -->
+                <div class="modal-campo col-12" id="divCaminhoCustomizado" style="display: none;">
+                    <label class="modal-label" for="caminhoCustomizado">
+                        <span class="material-symbols-rounded">link</span>
+                        Caminho Customizado / Link Externo
+                    </label>
+                    <input type="text" id="caminhoCustomizado" class="modal-input" placeholder="Ex: /produtos/id-produto ou https://...">
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                <button type="button" class="btn-modal-salvar" id="btnEnviarNotificacao">
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">send</span>
+                    </span>
+                    <span class="btn-salvar-texto">Enviar Notificação</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         CARD 4 — HISTÓRICO DE NOTIFICAÇÕES
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded" style="color: #607d8b;">history</span>
+            <div>
+                <h3 class="config-card-title">Histórico de Disparos (Últimos 7 dias)</h3>
+                <p class="config-card-subtitle">Acompanhe os contadores e resultados das notificações enviadas.</p>
+            </div>
+        </div>
+
+        <div class="config-card-body" style="padding: 0;">
+            <div style="overflow-x: auto;">
+                <table class="tabela-dados" id="tabelaHistoricoNotificacoes" style="margin: 0; border: none; border-radius: 0;">
+                    <thead>
+                        <tr>
+                            <th style="padding-left: 20px;">Data de Envio</th>
+                            <th>Título</th>
+                            <th>Público Alvo</th>
+                            <th>Status</th>
+                            <th style="text-align: center;">Sucesso</th>
+                            <th style="text-align: center; padding-right: 20px;">Falha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaHistoricoNotificacoes">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px; color: var(--text-light);">Carregando histórico...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Container para o módulo JS (opcional) -->
+<div id="marketingModuloContainer"></div>

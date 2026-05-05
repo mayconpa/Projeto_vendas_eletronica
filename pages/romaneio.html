@@ -1,0 +1,197 @@
+<!-- romaneio.html — Romaneio de entregas e expedição de produtos -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() -->
+
+<!-- Cabeçalho com botão de novo romaneio -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Romaneio</h2>
+        <p class="section-subtitle">Controle de expedição e entrega de produtos às lojas</p>
+    </div>
+    <button class="btn-primary" onclick="alert('Funcionalidade em breve!')" aria-label="Gerar novo romaneio">
+        <span class="material-symbols-rounded">add</span>
+        Novo Romaneio
+    </button>
+</div>
+
+<!-- Cards de resumo do dia -->
+<div class="grid-4 mb-20">
+
+    <div class="stat-card">
+        <div class="stat-icon green">🚚</div>
+        <div class="stat-info">
+            <span class="stat-label">Em Trânsito</span>
+            <span class="stat-value">8</span>
+            <span class="stat-sub">entregas hoje</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon amber">📋</div>
+        <div class="stat-info">
+            <span class="stat-label">Aguardando</span>
+            <span class="stat-value">5</span>
+            <span class="stat-sub">a expedir</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">✅</div>
+        <div class="stat-info">
+            <span class="stat-label">Entregues</span>
+            <span class="stat-value">23</span>
+            <span class="stat-sub">este mês</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">⚖️</div>
+        <div class="stat-info">
+            <span class="stat-label">Vol. Expedido</span>
+            <span class="stat-value">4,2t</span>
+            <span class="stat-sub">este mês</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- Tabela principal de romaneios -->
+<div class="section-header">
+    <h3 class="section-title">Romaneios Recentes</h3>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Nº Romaneio</th>
+                <th>Data</th>
+                <th>Loja Destino</th>
+                <th>Motorista</th>
+                <th>Peso (kg)</th>
+                <th>Itens</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>#ROM-0058</strong></td>
+                <td>04/03/2026</td>
+                <td>Hortifrut Centro</td>
+                <td>Carlos Mendes</td>
+                <td>380 kg</td>
+                <td>14 itens</td>
+                <td><span class="badge badge-blue">Em trânsito</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0057</strong></td>
+                <td>04/03/2026</td>
+                <td>Hortifrut Moema</td>
+                <td>Rogério Silva</td>
+                <td>520 kg</td>
+                <td>21 itens</td>
+                <td><span class="badge badge-blue">Em trânsito</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0056</strong></td>
+                <td>03/03/2026</td>
+                <td>Hortifrut Campinas</td>
+                <td>André Luís</td>
+                <td>290 kg</td>
+                <td>11 itens</td>
+                <td><span class="badge badge-green">Entregue</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0055</strong></td>
+                <td>03/03/2026</td>
+                <td>Hortifrut Santos</td>
+                <td>Carlos Mendes</td>
+                <td>410 kg</td>
+                <td>17 itens</td>
+                <td><span class="badge badge-green">Entregue</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0054</strong></td>
+                <td>02/03/2026</td>
+                <td>Hortifrut Ribeirão</td>
+                <td>Rogério Silva</td>
+                <td>340 kg</td>
+                <td>13 itens</td>
+                <td><span class="badge badge-green">Entregue</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0053</strong></td>
+                <td>02/03/2026</td>
+                <td>Hortifrut Rio Claro</td>
+                <td>André Luís</td>
+                <td>190 kg</td>
+                <td>8 itens</td>
+                <td><span class="badge badge-red">Cancelado</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0052</strong></td>
+                <td>01/03/2026</td>
+                <td>Hortifrut Centro</td>
+                <td>Carlos Mendes</td>
+                <td>460 kg</td>
+                <td>19 itens</td>
+                <td><span class="badge badge-green">Entregue</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0051</strong></td>
+                <td>01/03/2026</td>
+                <td>Hortifrut Moema</td>
+                <td>Rogério Silva</td>
+                <td>580 kg</td>
+                <td>24 itens</td>
+                <td><span class="badge badge-green">Entregue</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Romaneios aguardando expedição -->
+<div class="section-header mt-28">
+    <h3 class="section-title">Aguardando Expedição</h3>
+    <p class="section-subtitle">Romaneios gerados mas ainda não despachados</p>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Nº Romaneio</th>
+                <th>Gerado em</th>
+                <th>Loja Destino</th>
+                <th>Peso Previsto</th>
+                <th>Itens</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>#ROM-0063</strong></td>
+                <td>04/03/2026 08:00</td>
+                <td>Hortifrut Centro</td>
+                <td>420 kg</td>
+                <td>16 itens</td>
+                <td><span class="badge badge-amber">Aguardando</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0062</strong></td>
+                <td>04/03/2026 07:45</td>
+                <td>Hortifrut Campinas</td>
+                <td>310 kg</td>
+                <td>12 itens</td>
+                <td><span class="badge badge-amber">Aguardando</span></td>
+            </tr>
+            <tr>
+                <td><strong>#ROM-0061</strong></td>
+                <td>04/03/2026 07:30</td>
+                <td>Hortifrut Santos</td>
+                <td>390 kg</td>
+                <td>15 itens</td>
+                <td><span class="badge badge-amber">Aguardando</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

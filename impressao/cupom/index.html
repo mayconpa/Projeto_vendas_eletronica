@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cupom Não Fiscal</title>
+  <style>
+    @media print {
+      @page { margin: 0; }
+      body { padding: 4mm; }
+    }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      width: 80mm;
+      margin: 0 auto;
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #000;
+      background: #f4f4f4; /* Apenas para visualizar fora da impressora */
+    }
+    #content {
+      background: white;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 4px;
+    }
+    h1, h2, h3, p { margin: 0; padding: 0; text-align: center; }
+    h2 { font-size: 18px; margin-bottom: 2px; }
+    .subtitle { font-size: 11px; margin-bottom: 8px; }
+    .divider { border-bottom: 1px dashed #000; margin: 8px 0; }
+    .row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+    th, td { text-align: left; padding: 4px 0; word-break: break-word; }
+    th { border-bottom: 1px dashed #000; font-size: 12px; }
+    .totals { font-weight: bold; font-size: 15px; margin-top: 4px; }
+    
+    #loading { text-align: center; padding: 40px 0; font-family: sans-serif; }
+  </style>
+</head>
+<body>
+
+  <div id="loading">Gerando cupom...</div>
+
+  <div id="content" style="display: none;">
+    <h2 id="store-name">HORTIFRUT</h2>
+    <p class="subtitle">CUPOM NÃO FISCAL</p>
+    <div class="divider"></div>
+    
+    <div class="row">
+      <span class="text-left"><span id="label-tipo-venda">Venda:</span> <strong id="venda-numero"></strong></span>
+      <span class="text-right" id="venda-data"></span>
+    </div>
+    <div class="row">
+      <span class="text-left">Op.: <span id="venda-operador"></span></span>
+    </div>
+    <div id="cliente-sec" style="display: none; padding-bottom: 5px; border-bottom: 1px dashed #000; margin-bottom: 5px;">
+      <div class="row">
+        <span class="text-left">Cliente: <strong id="venda-cliente"></strong></span>
+      </div>
+      <div class="row" style="margin-top: 2px;">
+        <span class="text-left" id="venda-cliente-detalhes" style="font-size: 11px; color: #444; line-height: 1.3;"></span>
+      </div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Qtd</th>
+          <th>Produto</th>
+          <th class="text-right">Total</th>
+        </tr>
+      </thead>
+      <tbody id="itens-list"></tbody>
+    </table>
+    
+    <div class="divider"></div>
+    
+    <div class="row">
+      <span>Subtotal:</span>
+      <span id="venda-subtotal"></span>
+    </div>
+    <div class="row">
+      <span>Descontos:</span>
+      <span id="venda-desconto"></span>
+    </div>
+    <div class="row totals">
+      <span>TOTAL A PAGAR:</span>
+      <span id="venda-total"></span>
+    </div>
+
+    <div class="divider"></div>
+    <div class="text-center" style="font-weight: bold; margin-bottom: 6px; font-size: 14px;">PAGAMENTO</div>
+    <div id="pagamentos-list"></div>
+    <div class="row" style="margin-top: 6px; font-weight: bold;">
+      <span>Troco:</span>
+      <span id="venda-troco"></span>
+    </div>
+    
+    <div class="divider"></div>
+    <p class="text-center" style="margin-top: 12px; font-weight: bold;">Obrigado pela preferência!</p>
+    <p class="text-center" style="font-size: 11px; margin-top: 2px;">Volte sempre</p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+    import { getFirestore, doc, getDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAWb0kv_PbwDnWlainkb_jped7mCGC_Rb8",
+      authDomain: "sistema-de-vendas-4d9e2.firebaseapp.com",
+      projectId: "sistema-de-vendas-4d9e2",
+      storageBucket: "sistema-de-vendas-4d9e2.firebasestorage.app",
+      messagingSenderId: "893749701737",
+      appId: "1:893749701737:web:f8758d9297f253edf286f8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const vendaId = urlParams.get('id');
+    const tipoDoc = urlParams.get('tipo') || 'vendas';
+
+    async function init() {
+      if (!vendaId) {
+        document.getElementById('loading').innerText = 'Erro: ID da venda não informado.';
+        return;
+      }
+      try {
+        const docSnap = await getDoc(doc(db, tipoDoc, vendaId));
+        if (!docSnap.exists()) {
+          document.getElementById('loading').innerText = 'Erro: Venda não encontrada ou excluída.';
+          return;
+        }
+
+        const venda = docSnap.data();
+
+        const tituloPrincipal = tipoDoc === 'orcamentos' ? 'ORÇAMENTO' : 'CUPOM NÃO FISCAL';
+        document.title = tipoDoc === 'orcamentos' ? 'Orçamento' : 'Cupom Não Fiscal';
+        
+        const lblRef = document.getElementById('label-tipo-venda');
+        if (lblRef) lblRef.textContent = tipoDoc === 'orcamentos' ? 'Orçamento:' : 'Venda:';
+
+        const subsInit = document.querySelectorAll('.subtitle');
+        if (subsInit.length > 0) subsInit[0].innerHTML = tituloPrincipal;
+
+        // Cabeçalho
+        document.getElementById('venda-numero').textContent = String(venda.numeroVenda || venda.numero || '').padStart(4,'0');
+        const dt = venda.criadoEm?.toDate() || (venda.dataHora ? new Date(venda.dataHora) : (venda.dataCriacao ? new Date(venda.dataCriacao) : new Date()));
+        document.getElementById('venda-data').textContent = dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+        document.getElementById('venda-operador').textContent = venda.operador?.nome || venda.vendedor?.nome || venda.vendedor || 'Operador';
+        
+        /*
+         * CABEÇALHO DE IMPRESSÃO — lido da coleção "configuracoes/{lojaId}".
+         * Fluxo: operador → usuarios (lojaId) → configuracoes (cabecalho).
+         * Prioriza os dados configurados; fallback para dados da coleção "lojas".
+         */
+        if (venda.operador && venda.operador.id) {
+          try {
+            /* 1. Descobre o lojaId do operador */
+            const qUser = query(collection(db, 'usuarios'), where('uid', '==', venda.operador.id));
+            const userSnap = await getDocs(qUser);
+            if (!userSnap.empty) {
+              const uData = userSnap.docs[0].data();
+              const lojaId = uData.lojaId;
+
+              if (lojaId) {
+                /* 2. Tenta carregar o cabeçalho de configuracoes/{lojaId} */
+                const configSnap = await getDoc(doc(db, 'configuracoes', lojaId));
+                const cab = configSnap.exists() ? (configSnap.data().cabecalho || {}) : null;
+
+                /* 3. Fallback: dados brutos da coleção "lojas" se não houver config */
+                let nomeLoja = '', endLoja = '', telLoja = '', cnpjLoja = '', rodapeLoja = '', logoUrl = null;
+
+                if (cab && cab.nome) {
+                  /* Usa os dados que o usuário configurou na tela de Configurações */
+                  nomeLoja  = cab.nome;
+                  endLoja   = cab.endereco || '';
+                  telLoja   = cab.telefone || '';
+                  cnpjLoja  = cab.cnpj     || '';
+                  rodapeLoja = cab.mensagemRodape || '';
+                  logoUrl   = cab.logoUrl  || null;
+                } else {
+                  /* Fallback: busca os dados diretamente da coleção "lojas" */
+                  const lojaSnap = await getDoc(doc(db, 'lojas', lojaId));
+                  if (lojaSnap.exists()) {
+                    const ld = lojaSnap.data();
+                    nomeLoja = ld.nome || '';
+                    endLoja  = ld.endereco || '';
+                    telLoja  = ld.telefone || '';
+                  }
+                }
+
+                /* 4. Aplica no cabeçalho do cupom */
+                const sn = document.getElementById('store-name');
+                if (sn) sn.textContent = nomeLoja || 'HORTIFRUT';
+
+                /* Exibe o logo se houver URL configurada */
+                if (logoUrl) {
+                  const logoImg = document.createElement('img');
+                  logoImg.src = logoUrl;
+                  logoImg.alt = nomeLoja;
+                  logoImg.style.cssText = 'max-width:80px; max-height:60px; object-fit:contain; display:block; margin:0 auto 6px;';
+                  const storeNameEl = document.getElementById('store-name');
+                  if (storeNameEl) storeNameEl.parentNode.insertBefore(logoImg, storeNameEl);
+                }
+
+                /* Linha de info: título + endereço + CNPJ + telefone */
+                const subs = document.querySelectorAll('.subtitle');
+                if (subs.length > 0) {
+                  let infoHtml = tituloPrincipal;
+                  if (cnpjLoja) infoHtml += `<br>CNPJ: ${cnpjLoja}`;
+                  if (endLoja)  infoHtml += `<br>${endLoja}`;
+                  if (telLoja)  infoHtml += `<br>${telLoja}`;
+                  subs[0].innerHTML = infoHtml;
+                }
+
+                /* Mensagem de rodapé personalizada */
+                if (rodapeLoja) {
+                  const rodapeEl = document.querySelector('.text-center[style*="Obrigado"]') ||
+                    document.querySelector('p.text-center');
+                  if (rodapeEl) rodapeEl.textContent = rodapeLoja;
+                }
+              }
+            }
+          } catch(e) {
+            console.warn('[Cupom] Erro ao buscar cabeçalho da loja:', e);
+          }
+        }
+
+
+        if (venda.cliente && venda.cliente.nome) {
+          document.getElementById('cliente-sec').style.display = 'block';
+          document.getElementById('venda-cliente').textContent = venda.cliente.nome;
+          
+          if (venda.cliente.id) {
+            try {
+              const clienteSnap = await getDoc(doc(db, 'clientes', venda.cliente.id));
+              if (clienteSnap.exists()) {
+                const cData = clienteSnap.data();
+                const detEl = document.getElementById('venda-cliente-detalhes');
+                if (detEl) {
+                  let str = '';
+                  const tel = cData.telefone || cData.celular || '';
+                  const docVal = cData.documento || cData.cpf || cData.cnpj || '';
+                  const logr = cData.logradouro || cData.endereco || cData.rua || '';
+                  const num = cData.numero || '';
+                  const bairro = cData.bairro || '';
+
+                  if (tel) str += tel + '<br>';
+                  if (docVal) str += `CPF/CNPJ: ${docVal}<br>`;
+                  
+                  let endParts = [];
+                  if (logr) endParts.push(`${logr}${num ? ', ' + num : ''}`);
+                  if (bairro) endParts.push(bairro);
+                  
+                  if (endParts.length > 0) str += endParts.join(' - ');
+                  detEl.innerHTML = str;
+                }
+              }
+            } catch(e){ console.warn(e); }
+          } else if (typeof venda.cliente === 'object' && venda.cliente.telefone) {
+            const detEl = document.getElementById('venda-cliente-detalhes');
+            if (detEl) detEl.innerHTML = venda.cliente.telefone;
+          }
+        } else if (typeof venda.cliente === 'string') {
+          document.getElementById('cliente-sec').style.display = 'block';
+          document.getElementById('venda-cliente').textContent = venda.cliente;
+        }
+
+        // Itens
+        const tbody = document.getElementById('itens-list');
+        (venda.itens || []).forEach(item => {
+          const tr = document.createElement('tr');
+          const formatMoeda = val => 'R$ ' + Number(val).toFixed(2).replace('.',',');
+          tr.innerHTML = `
+            <td style="white-space: nowrap; vertical-align: top; font-weight: bold;">
+                ${item.quantidade}x
+            </td>
+            <td style="padding-left: 6px; padding-right: 6px; vertical-align: top; max-width: 140px;">
+                ${item.nome}
+                <div style="font-size: 11px; color: #555;">UN: ${formatMoeda(item.precoUnitario)}</div>
+            </td>
+            <td class="text-right" style="vertical-align: top; font-weight: bold;">${formatMoeda(item.subtotal)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        const fmt = val => 'R$ ' + Number(val).toFixed(2).replace('.',',');
+        // Totais e SubTotais
+        document.getElementById('venda-subtotal').textContent = fmt(venda.resumo?.subtotal || 0);
+        document.getElementById('venda-desconto').textContent = fmt(venda.resumo?.desconto || 0);
+        document.getElementById('venda-total').textContent = fmt(venda.resumo?.total || 0);
+
+        // Grid Pagamentos
+        const pagDiv = document.getElementById('pagamentos-list');
+        (venda.pagamento || []).forEach(pag => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          row.innerHTML = `<span>${pag.tipo}</span><span>${fmt(pag.valor)}</span>`;
+          pagDiv.appendChild(row);
+        });
+
+        document.getElementById('venda-troco').textContent = fmt(venda.troco || 0);
+
+        // Exibe o cupom finalizado
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        // Chama rotina de impressão em auto
+        document.body.style.background = 'white'; // Limpa bg pra print
+        document.getElementById('content').style.boxShadow = 'none';
+        
+        setTimeout(() => { window.print(); }, 800);
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('loading').innerText = 'Erro fatal ao conectar no servidor para gerar cupom.';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

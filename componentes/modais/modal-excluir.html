@@ -1,0 +1,42 @@
+<!--
+  modal-excluir.html — Modal de confirmação de exclusão
+  Genérico: reutilizável para excluir qualquer entidade.
+  Carregado via fetch() pelo script.js. NÃO contém <html>/<head>/<body>.
+-->
+<div class="modal-backdrop" id="modalExcluirBackdrop">
+    <div class="modal-box modal-box--sm" role="dialog" aria-modal="true" aria-labelledby="modalExcluirTitulo">
+
+        <!-- Ícone de alerta -->
+        <div class="excluir-icone-wrapper">
+            <span class="material-symbols-rounded excluir-icone">delete_forever</span>
+        </div>
+
+        <!-- Título e descrição -->
+        <h2 class="modal-titulo excluir-titulo" id="modalExcluirTitulo">Excluir usuário?</h2>
+        <p class="excluir-descricao">
+            Você está prestes a excluir
+            <strong id="excluirNomeAlvo">este item</strong>.
+            <br />Essa ação não pode ser desfeita.
+        </p>
+
+        <!-- Rodapé com botões -->
+        <div class="modal-footer excluir-footer">
+            <button type="button" class="btn-modal-cancelar" id="btnCancelarExcluir">
+                Cancelar
+            </button>
+            <button type="button" class="btn-excluir-confirmar" id="btnConfirmarExcluir">
+                <span class="btn-salvar-icone">
+                    <span class="material-symbols-rounded">delete</span>
+                </span>
+                <span class="btn-salvar-texto">Excluir</span>
+                <!-- Spinner circular reutilizado -->
+                <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                    <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                    <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                        stroke-dasharray="80 200" stroke-dashoffset="0" />
+                </svg>
+            </button>
+        </div>
+
+    </div><!-- /.modal-box -->
+</div><!-- /.modal-backdrop -->

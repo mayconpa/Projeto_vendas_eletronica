@@ -1,0 +1,146 @@
+<!--
+  modal-loja.html — Componente modal de cadastro de nova loja
+  Carregado dinamicamente via fetch() pela página lojas.html.
+  NÃO contém <html>, <head> ou <body>.
+-->
+
+<!-- Backdrop escuro (overlay) — fecha o modal ao clicar fora -->
+<div class="modal-backdrop" id="modalLojaBackdrop">
+
+    <!-- Caixa do modal -->
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalLojaTitulo">
+
+        <!-- ── Cabeçalho ── -->
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">🏪</span>
+                <div>
+                    <h2 class="modal-titulo" id="modalLojaTitulo">Nova Loja</h2>
+                    <p class="modal-subtitulo">Preencha os dados da nova filial</p>
+                </div>
+            </div>
+            <!-- Botão fechar (×) -->
+            <button class="modal-fechar" id="btnFecharModalLoja" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <!-- ── Corpo: formulário ── -->
+        <form class="modal-form" id="formNovaLoja" novalidate>
+
+            <!-- Nome da loja -->
+            <div class="modal-campo">
+                <label class="modal-label" for="lojaNome">
+                    <span class="material-symbols-rounded">storefront</span>
+                    Nome da loja <span class="campo-obrigatorio">*</span>
+                </label>
+                <input type="text" id="lojaNome" class="modal-input" placeholder="Ex: Hortifrut Moema" maxlength="80"
+                    required />
+            </div>
+
+            <!-- Endereço -->
+            <div class="modal-campo">
+                <label class="modal-label" for="lojaEndereco">
+                    <span class="material-symbols-rounded">location_on</span>
+                    Endereço <span class="campo-obrigatorio">*</span>
+                </label>
+                <input type="text" id="lojaEndereco" class="modal-input" placeholder="Ex: Av. Ibirapuera, 500 — Moema"
+                    maxlength="120" required />
+            </div>
+
+            <!-- Telefone com máscara -->
+            <div class="modal-campo">
+                <label class="modal-label" for="lojaTelefone">
+                    <span class="material-symbols-rounded">phone</span>
+                    Telefone <span class="campo-obrigatorio">*</span>
+                </label>
+                <input type="tel" id="lojaTelefone" class="modal-input" placeholder="(00) 00000-0000" maxlength="15"
+                    inputmode="numeric" required />
+            </div>
+
+            <!-- Horário de funcionamento -->
+            <div class="modal-campo">
+                <label class="modal-label" for="lojaDias">
+                    <span class="material-symbols-rounded">schedule</span>
+                    Horário de funcionamento <span class="campo-obrigatorio">*</span>
+                </label>
+
+                <!-- Linha: dias da semana + horários -->
+                <div class="horario-row">
+
+                    <!-- Dias de funcionamento -->
+                    <div class="horario-grupo">
+                        <label class="horario-sub-label" for="lojaDias">Dias</label>
+                        <select id="lojaDias" class="modal-input modal-select">
+                            <option value="Seg–Sex">Segunda a Sexta</option>
+                            <option value="Seg–Sáb" selected>Segunda a Sábado</option>
+                            <option value="Seg–Dom">Segunda a Domingo</option>
+                            <option value="Ter–Dom">Terça a Domingo</option>
+                            <option value="Ter–Sáb">Terça a Sábado</option>
+                            <option value="Qui–Dom">Quinta a Domingo</option>
+                        </select>
+                    </div>
+
+                    <!-- Horário de abertura -->
+                    <div class="horario-grupo">
+                        <label class="horario-sub-label" for="lojaAbertura">Abertura</label>
+                        <input type="time" id="lojaAbertura" class="modal-input" value="07:00" required />
+                    </div>
+
+                    <!-- Separador "às" -->
+                    <span class="horario-sep">às</span>
+
+                    <!-- Horário de fechamento -->
+                    <div class="horario-grupo">
+                        <label class="horario-sub-label" for="lojaFechamento">Fechamento</label>
+                        <input type="time" id="lojaFechamento" class="modal-input" value="19:00" required />
+                    </div>
+
+                </div><!-- /.horario-row -->
+            </div>
+
+            <!-- Status da loja -->
+            <div class="modal-campo">
+                <label class="modal-label" for="lojaStatus">
+                    <span class="material-symbols-rounded">toggle_on</span>
+                    Status <span class="campo-obrigatorio">*</span>
+                </label>
+                <select id="lojaStatus" class="modal-input modal-select" required>
+                    <option value="ativa" selected>✅ Ativa</option>
+                    <option value="inativa">🔴 Inativa</option>
+                    <option value="reforma">🔧 Em reforma</option>
+                </select>
+            </div>
+
+            <!-- Área de mensagem de erro / sucesso -->
+            <div class="modal-feedback" id="modalLojaFeedback" role="alert" aria-live="polite"></div>
+
+            <!-- Rodapé com botões -->
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarModalLoja">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarLoja">
+                    <!-- Ícone e texto exibidos normalmente -->
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">save</span>
+                    </span>
+                    <span class="btn-salvar-texto">Salvar Loja</span>
+
+                    <!--
+            Spinner circular SVG: visível apenas durante o salvamento.
+            O JS alterna a classe .salvando no botão para exibir/ocultar.
+          -->
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                            stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+
+        </form><!-- /#formNovaLoja -->
+
+    </div><!-- /.modal-box -->
+
+</div><!-- /.modal-backdrop -->

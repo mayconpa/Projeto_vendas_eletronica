@@ -1,0 +1,55 @@
+<!-- ============================================================
+     MODAL DE IMPRESSÃO / WHATSAPP (COMPONENTE EXTERNO)
+     ============================================================ -->
+<div class="modal-overlay" id="modal-impressao" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-impressao-title">
+  <div class="modal-cobranca-card" style="max-width: 400px; padding-bottom: 0;">
+    <!-- Cabeçalho -->
+    <div class="modal-cobranca-header">
+      <h2 id="modal-impressao-title" style="color: var(--primary-color);">
+        <span class="material-symbols-rounded">check_circle</span>
+        Venda Finalizada!
+      </h2>
+      <button class="modal-close-btn" id="btn-fechar-impressao" title="Fechar">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <!-- Destaque numérico -->
+    <div class="cobranca-total-destaque" style="background: linear-gradient(135deg, var(--green-main, #3d8b37), #2d6a27); margin-top: 16px;">
+      <span class="cobranca-total-label">Venda <span id="impressao-numero-venda" style="margin-left: 4px;"></span></span>
+      <span class="cobranca-total-valor" id="impressao-total-venda">R$ 0,00</span>
+    </div>
+
+    <div style="text-align: center; padding: 22px 24px 0;">
+      <p style="color: var(--text-muted); font-size: 14px; margin: 0; font-weight: 500;">Como deseja entregar o recibo?</p>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="modal-cobranca-actions" style="grid-template-columns: 1fr; gap: 12px; padding: 18px 24px 24px;">
+      
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-customer" id="btn-imprimir-cupom" style="flex: 1; padding: 0 5px; justify-content: center; height: 50px; background-color: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); font-size: 14px;">
+          <span class="material-symbols-rounded" style="font-size: 18px;">receipt_long</span>
+          Cupom
+        </button>
+        <button class="btn btn-customer" id="btn-imprimir-a5" style="flex: 1; padding: 0 5px; justify-content: center; height: 50px; background-color: var(--primary-color); color: white; border: none; font-size: 14px;">
+          <span class="material-symbols-rounded" style="font-size: 18px;">description</span>
+          A5
+        </button>
+        <button class="btn btn-customer" id="btn-imprimir-a4" style="flex: 1; padding: 0 5px; justify-content: center; height: 50px; background-color: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); font-size: 14px;">
+          <span class="material-symbols-rounded" style="font-size: 18px;">description</span>
+          A4
+        </button>
+      </div>
+      
+      <button class="btn" id="btn-whatsapp-venda" style="background-color: #25D366; color: white; justify-content: center; height: 50px; border: none;">
+        <span class="material-symbols-rounded">chat</span>
+        Enviar por WhatsApp
+      </button>
+
+      <button class="btn btn-cancel" id="btn-pular-impressao" style="background-color: transparent; border: 1px solid var(--border-color); color: var(--text-muted); justify-content: center; height: 44px; margin-top: 6px;">
+        Nova Venda
+      </button>
+    </div>
+  </div>
+</div>

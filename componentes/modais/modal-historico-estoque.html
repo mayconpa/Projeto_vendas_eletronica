@@ -1,0 +1,40 @@
+<!-- componentes/modais/modal-historico-estoque.html -->
+<div class="modal-backdrop" id="modalHistoricoEstoqueBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 800px;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">history</span>
+                <div>
+                    <h2 class="modal-titulo">Histórico de Movimentações (Kardex)</h2>
+                    <p class="modal-subtitulo" id="historicoProdutoNome">Produto: -</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalHistoricoEstoque" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <div class="modal-body" style="padding: 24px; max-height: 60vh; overflow-y: auto;">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+                 <select id="historicoLojaFiltro" class="modal-input modal-select" style="max-width: 250px; margin:0;">
+                    <option value="">Todas as Lojas</option>
+                 </select>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Tipo</th>
+                        <th>Loja</th>
+                        <th>Quantidade</th>
+                        <th>Usuário</th>
+                        <th>Motivo</th>
+                    </tr>
+                </thead>
+                <tbody id="historicoEstoqueTableBody">
+                    <!-- Preenchido via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

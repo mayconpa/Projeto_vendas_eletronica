@@ -1,0 +1,84 @@
+<!-- ============================================================
+     MODAL DE COBRANÇA (COMPONENTE EXTERNO)
+     Exibido ao clicar em "Cobrar" ou pressionar F12.
+     Permite selecionar formas de pagamento e calcula o troco.
+     ============================================================ -->
+<div class="modal-overlay" id="modal-cobranca" style="display:none;" role="dialog" aria-modal="true"
+  aria-labelledby="modal-cobranca-title">
+  <div class="modal-cobranca-card">
+
+    <!-- Cabeçalho do modal -->
+    <div class="modal-cobranca-header">
+      <h2 id="modal-cobranca-title">
+        <span class="material-symbols-rounded">payments</span>
+        Cobrança
+      </h2>
+      <button class="modal-close-btn" id="btn-fechar-cobranca" title="Fechar">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <!-- Total em destaque -->
+    <div class="cobranca-total-destaque">
+      <span class="cobranca-total-label">Total a Pagar</span>
+      <span class="cobranca-total-valor" id="cobranca-total-valor">R$ 0,00</span>
+    </div>
+
+    <!-- Seleção de formas de pagamento -->
+    <div class="cobranca-section">
+      <p class="cobranca-section-label">Forma de Pagamento</p>
+      <div class="payment-options-grid">
+        <!-- Cada chip pode ser selecionado/deselecionado -->
+        <button class="payment-option" data-tipo="DINHEIRO">
+          <span class="material-symbols-rounded">payments</span>
+          Dinheiro
+        </button>
+        <button class="payment-option" data-tipo="PIX">
+          <span class="material-symbols-rounded">pix</span>
+          PIX
+        </button>
+        <button class="payment-option" data-tipo="DEBITO">
+          <span class="material-symbols-rounded">credit_card</span>
+          Débito
+        </button>
+        <button class="payment-option" data-tipo="CREDITO">
+          <span class="material-symbols-rounded">credit_score</span>
+          Crédito
+        </button>
+      </div>
+    </div>
+
+    <!-- Campos de valor por forma de pagamento (aparecem ao selecionar) -->
+    <div class="cobranca-section" id="campos-pagamento">
+      <!-- Gerado dinamicamente pelo JS conforme a seleção -->
+    </div>
+
+    <!-- Troco (visível apenas para pagamento em dinheiro) -->
+    <div class="troco-display" id="troco-box" style="display:none;">
+      <span class="material-symbols-rounded">monetization_on</span>
+      <div>
+        <span class="troco-label">Troco</span>
+        <span class="troco-valor" id="troco-valor">R$ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Alerta de pagamento insuficiente -->
+    <div class="cobranca-alerta" id="cobranca-alerta" style="display:none;">
+      <span class="material-symbols-rounded">warning</span>
+      <span id="cobranca-alerta-texto">Valor insuficiente.</span>
+    </div>
+
+    <!-- Botões do modal -->
+    <div class="modal-cobranca-actions">
+      <button class="btn btn-cancel" id="btn-cancelar-cobranca">
+        <span class="material-symbols-rounded">cancel</span>
+        Cancelar
+      </button>
+      <button class="btn btn-pay" id="btn-confirmar-venda" disabled>
+        <span class="material-symbols-rounded">check_circle</span>
+        Confirmar Venda
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,289 @@
+<!-- configuracoes.html — Tela de Configurações por Loja -->
+<!-- NÃO contém <html>, <head> ou <body> — carregado via fetch() pelo script.js -->
+
+<!-- ── Cabeçalho da seção ── -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Configurações</h2>
+        <p class="section-subtitle">Gerencie as preferências de cada loja da rede</p>
+    </div>
+</div>
+
+<!--
+  Seletor de Loja: o usuário escolhe para qual loja está configurando.
+  O script.js popula este select com as lojas do Firestore após a página carregar.
+-->
+<div class="config-loja-selector" id="configLojaSelector">
+    <div class="config-loja-selector-inner">
+        <span class="material-symbols-rounded" style="color: var(--green-main); font-size: 20px;">storefront</span>
+        <label for="selectLojaConfig" style="font-weight:600; font-size:14px; color:var(--text-primary); white-space:nowrap;">
+            Configurando a loja:
+        </label>
+        <select id="selectLojaConfig" class="modal-input modal-select" style="min-width:220px; max-width:340px; margin:0;">
+            <option value="">— Selecione uma loja —</option>
+            <!-- Populado dinamicamente pelo script.js -->
+        </select>
+    </div>
+</div>
+
+<!--
+  Área de conteúdo: visível somente após uma loja ser selecionada.
+  Controlada via CSS (display:none / display:grid) pelo configuracoes.js.
+-->
+<div class="config-content" id="configContent" style="display:none;">
+
+    <!-- ════════════════════════════════
+         SEÇÃO 1 — Desconto
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded">percent</span>
+            <div>
+                <h3 class="config-card-title">Política de Desconto</h3>
+                <p class="config-card-subtitle">Defina o limite máximo de desconto que pode ser concedido nesta loja</p>
+            </div>
+        </div>
+
+        <div class="config-card-body">
+            <!-- Campo: desconto máximo -->
+            <div class="modal-campo" style="max-width:300px;">
+                <label class="modal-label" for="configDescontoMaximo">
+                    <span class="material-symbols-rounded">sell</span>
+                    Desconto máximo permitido (%)
+                </label>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <input
+                        type="number"
+                        id="configDescontoMaximo"
+                        class="modal-input"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        placeholder="Ex: 10"
+                        style="max-width:140px;"
+                    />
+                    <span style="font-size:22px; color:var(--text-muted); font-weight:700;">%</span>
+                </div>
+                <p class="config-field-hint">
+                    <span class="material-symbols-rounded" style="font-size:14px;">info</span>
+                    Define o desconto máximo que o operador do caixa pode aplicar em uma venda. Use 0 para proibir descontos.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         SEÇÃO 2 — Cabeçalho de Impressão
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded">receipt</span>
+            <div>
+                <h3 class="config-card-title">Cabeçalho de Impressão</h3>
+                <p class="config-card-subtitle">Essas informações aparecem no topo dos cupons e relatórios impressos desta loja</p>
+            </div>
+        </div>
+
+        <div class="config-card-body">
+            <div class="modal-grid" style="gap:16px;">
+
+                <!-- Logo da empresa -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label">
+                        <span class="material-symbols-rounded">image</span>
+                        Logo da Empresa
+                    </label>
+
+                    <!-- Área de upload do logo -->
+                    <div class="config-logo-upload-wrap">
+                        <!-- Preview: oculto enquanto não há imagem -->
+                        <img
+                            id="configLogoPreview"
+                            src=""
+                            alt="Preview do logo"
+                            class="config-logo-preview"
+                            hidden
+                        />
+                        <!-- Placeholder: visível enquanto não há imagem -->
+                        <div class="config-logo-placeholder" id="configLogoPlaceholder">
+                            <span class="material-symbols-rounded" style="font-size:36px; color:var(--text-muted);">add_photo_alternate</span>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:4px; text-align:center;">
+                                Clique para selecionar<br>PNG, JPG ou WEBP
+                            </p>
+                        </div>
+                        <!-- Input file oculto acionado pelo clique na área -->
+                        <input type="file" id="configLogoInput" accept="image/png,image/jpeg,image/webp" class="upload-input" />
+                    </div>
+                    <!-- Barra de progresso do upload do logo -->
+                    <div class="upload-progress-bar" id="configLogoProgressBar" hidden>
+                        <div class="upload-progress-fill" id="configLogoProgressFill"></div>
+                    </div>
+                    <p class="upload-status" id="configLogoStatus" style="font-size:12px; margin-top:4px; color:var(--text-muted);"></p>
+                    <!-- Botão para remover o logo existente -->
+                    <button type="button" class="btn-modal-cancelar" id="btnRemoverLogo" style="margin-top:8px; display:none; align-self:flex-start; padding:6px 14px; font-size:12px;">
+                        <span class="material-symbols-rounded" style="font-size:16px; vertical-align:middle;">delete</span>
+                        Remover logo
+                    </button>
+                </div>
+
+                <!-- Nome fantasia para impressão -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="configNomeImpressao">
+                        <span class="material-symbols-rounded">storefront</span>
+                        Nome para Impressão
+                    </label>
+                    <input
+                        type="text"
+                        id="configNomeImpressao"
+                        class="modal-input"
+                        placeholder="Ex: Hortifrut Centro"
+                        maxlength="60"
+                    />
+                </div>
+
+                <!-- CNPJ / CPF para impressão -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="configCnpjImpressao">
+                        <span class="material-symbols-rounded">badge</span>
+                        CNPJ / CPF
+                    </label>
+                    <input
+                        type="text"
+                        id="configCnpjImpressao"
+                        class="modal-input"
+                        placeholder="Ex: 00.000.000/0001-00"
+                        maxlength="18"
+                    />
+                </div>
+
+                <!-- Endereço para impressão -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="configEnderecoImpressao">
+                        <span class="material-symbols-rounded">location_on</span>
+                        Endereço
+                    </label>
+                    <input
+                        type="text"
+                        id="configEnderecoImpressao"
+                        class="modal-input"
+                        placeholder="Ex: Rua das Flores, 123 — Centro, São Paulo/SP"
+                        maxlength="120"
+                    />
+                </div>
+
+                <!-- Telefone para impressão -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="configTelefoneImpressao">
+                        <span class="material-symbols-rounded">phone</span>
+                        Telefone / WhatsApp
+                    </label>
+                    <input
+                        type="text"
+                        id="configTelefoneImpressao"
+                        class="modal-input"
+                        placeholder="Ex: (11) 99999-9999"
+                        maxlength="20"
+                    />
+                </div>
+
+                <!-- Mensagem de rodapé dos cupons -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="configMensagemRodape">
+                        <span class="material-symbols-rounded">chat</span>
+                        Mensagem de Rodapé
+                    </label>
+                    <input
+                        type="text"
+                        id="configMensagemRodape"
+                        class="modal-input"
+                        placeholder="Ex: Obrigado pela preferência!"
+                        maxlength="80"
+                    />
+                </div>
+
+            </div><!-- fim .modal-grid -->
+        </div><!-- fim .config-card-body -->
+    </div>
+
+    <!-- ════════════════════════════════
+         SEÇÃO 3 — PDV / Comportamento do Caixa
+         ════════════════════════════════ -->
+    <div class="config-card">
+        <div class="config-card-header">
+            <span class="config-card-icon material-symbols-rounded">point_of_sale</span>
+            <div>
+                <h3 class="config-card-title">Comportamento do PDV</h3>
+                <p class="config-card-subtitle">Ajuste como o ponto de venda funciona nesta loja</p>
+            </div>
+        </div>
+
+        <div class="config-card-body">
+            <div class="modal-grid" style="gap:20px;">
+
+                <!-- Exigir cliente na venda -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="configExigirCliente">
+                        <span class="material-symbols-rounded">person</span>
+                        Exigir cliente na venda
+                    </label>
+                    <select id="configExigirCliente" class="modal-input modal-select">
+                        <option value="nao">Não exigir (venda avulsa permitida)</option>
+                        <option value="sim">Exigir (cadastro obrigatório)</option>
+                    </select>
+                    <p class="config-field-hint">
+                        <span class="material-symbols-rounded" style="font-size:14px;">info</span>
+                        Quando ativado, o operador precisa vincular um cliente antes de finalizar a venda.
+                    </p>
+                </div>
+
+                <!-- Impressão automática após venda -->
+                <div class="modal-campo col-6">
+                    <label class="modal-label" for="configImpressaoAutomatica">
+                        <span class="material-symbols-rounded">print</span>
+                        Impressão automática do cupom
+                    </label>
+                    <select id="configImpressaoAutomatica" class="modal-input modal-select">
+                        <option value="nao">Não (imprimir manualmente)</option>
+                        <option value="sim">Sim (imprimir ao finalizar a venda)</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Área de feedback (sucesso / erro) ── -->
+    <div class="modal-feedback" id="configFeedback" role="alert" aria-live="polite"></div>
+
+    <!-- ── Rodapé: botão Salvar ── -->
+    <div style="display:flex; justify-content:flex-end; padding-bottom:8px;">
+        <button type="button" class="btn-modal-salvar" id="btnSalvarConfig" style="min-width:180px;">
+            <span class="btn-salvar-icone">
+                <span class="material-symbols-rounded">save</span>
+            </span>
+            <span class="btn-salvar-texto">Salvar Configurações</span>
+            <!-- Spinner exibido durante o salvamento -->
+            <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                    stroke-dasharray="80 200" stroke-dashoffset="0" />
+            </svg>
+        </button>
+    </div>
+
+</div><!-- fim #configContent -->
+
+<!--
+  Mensagem exibida antes de o usuário selecionar uma loja.
+  Ocultada assim que uma loja é escolhida no select.
+-->
+<div class="config-empty-state" id="configEmptyState">
+    <span class="material-symbols-rounded">tune</span>
+    <p>Selecione uma loja acima para visualizar e editar suas configurações.</p>
+</div>
+
+<!--
+  Container reservado para o módulo JS da página de configurações.
+  O script.js carrega o arquivo configuracoes.js após injetar esta página.
+-->
+<div id="configuracoesModuloContainer"></div>

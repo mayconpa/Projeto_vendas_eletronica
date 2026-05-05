@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Recibo de Venda - A4</title>
+  <style>
+    @media print {
+      @page { size: A4 portrait; margin: 15mm; }
+      body { background: white !important; margin: 0; }
+      .a4-container { box-shadow: none !important; margin: 0 !important; border: none !important; }
+      .no-print { display: none !important; }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+      color: #333;
+    }
+    .a4-container {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 20px auto;
+      padding: 20mm;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      box-sizing: border-box;
+      position: relative;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #2d6a27;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .header-left h1 { margin: 0; color: #3d8b37; font-size: 28px; }
+    .header-left p { margin: 4px 0 0; color: #555; }
+    .header-right { text-align: right; }
+    .header-right h2 { margin: 0; color: #333; font-size: 22px; }
+    .header-right p { margin: 4px 0 0; color: #666; font-size: 14px; }
+    
+    .info-section {
+      display: flex;
+      justify-content: space-between;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border: 1px solid #eee;
+    }
+    .info-box { flex: 1; display: flex; flex-direction: column; }
+    .info-title { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; font-weight: bold; margin-bottom: 4px; }
+    .info-value { font-size: 15px; font-weight: 500; color: #222; }
+    
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th { background: #3d8b37; color: white; padding: 12px; text-align: left; font-size: 13px; font-weight: 600; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th:last-child { text-align: right; border-radius: 0 4px 0 0; }
+    th:first-child { border-radius: 4px 0 0 0; }
+    td { padding: 12px; border-bottom: 1px solid #ddd; font-size: 14px; color: #333; vertical-align: middle; }
+    td:last-child { text-align: right; font-weight: bold; }
+    
+    .summary {
+      width: 300px;
+      margin-left: auto;
+      border-top: 2px solid #3d8b37;
+      padding-top: 15px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .summary-row.total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2d6a27;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      color: #777;
+      font-size: 13px;
+    }
+    
+    #loading { text-align: center; padding: 100px; font-size: 18px; color: #555; }
+    
+    /* Top action bar */
+    .print-bar {
+      width: 210mm;
+      margin: 20px auto 0;
+      background: white;
+      padding: 15px;
+      display: flex;
+      justify-content: flex-end;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #3d8b37;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2d6a27; }
+  </style>
+</head>
+<body>
+
+  <div id="loading">Buscando informações da infraestrutura...</div>
+
+  <div id="content" style="display: none;">
+    <div class="print-bar no-print">
+      <button class="btn" onclick="window.print()">Imprimir PDF (A4)</button>
+    </div>
+    
+    <div class="a4-container">
+      <div class="header">
+        <div class="header-left">
+          <h1>HORTIFRUT</h1>
+          <p>Comércio e Varejo Ltda.</p>
+        </div>
+        <div class="header-right">
+          <h2>DOCUMENTO AUXILIAR</h2>
+          <p><strong id="label-numero">Nº <span id="venda-numero">---</span></strong></p>
+        </div>
+      </div>
+      
+      <div class="info-section">
+        <div class="info-box">
+          <div class="info-title">Data e Hora de Emissão</div>
+          <div class="info-value" id="venda-data">---</div>
+        </div>
+        <div class="info-box" style="flex: 1.5;">
+          <div class="info-title">Cliente Destinatário</div>
+          <div class="info-value" style="display: flex; flex-direction: column;">
+            <span id="venda-cliente">Consumidor Padrão</span>
+            <span id="venda-cliente-detalhes" style="font-size: 11px; color: #555; font-weight: normal; margin-top: 3px;"></span>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-title">Atendente Responsável</div>
+          <div class="info-value" id="venda-operador">---</div>
+        </div>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Descrição do Item</th>
+            <th style="width: 80px; text-align: center;">Qtd</th>
+            <th style="width: 120px; text-align: right;">Vl. Unitário</th>
+            <th style="width: 120px;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="itens-list"></tbody>
+      </table>
+      
+      <div style="display: flex; justify-content: space-between;">
+        <div style="width: 40%; font-size: 13px; color: #666; line-height: 1.6; border: 1px solid #ddd; padding: 12px; border-radius: 6px; background: #fafafa;">
+          <strong style="color: #444;">DADOS DE PAGAMENTO:</strong><br>
+          <div id="pagamentos-list" style="margin-top: 6px; margin-bottom: 6px;"></div>
+          <div style="border-top: 1px dashed #ccc; padding-top: 6px;">Troco devolvido ao cliente: <strong id="venda-troco" style="color:#222;"></strong></div>
+        </div>
+        
+        <div class="summary">
+          <div class="summary-row">
+            <span>Subtotal Bruto:</span>
+            <span id="venda-subtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-row" style="color: #c62828;">
+            <span>Descontos:</span>
+            <span id="venda-desconto">R$ 0,00</span>
+          </div>
+          <div class="summary-row total">
+            <span>TOTAL LIQUIDO:</span>
+            <span id="venda-total">R$ 0,00</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer">
+        Este documento não possui valor de cupom fiscal oficial, sendo usado apenas para controle e transparência interna e com o cliente.<br>
+        Obrigado por comprar conosco!
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+    import { getFirestore, doc, getDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+
+    // Mesma cloud configuration de produção da aplicação global.
+    const firebaseConfig = {
+      apiKey: "AIzaSyAWb0kv_PbwDnWlainkb_jped7mCGC_Rb8",
+      authDomain: "sistema-de-vendas-4d9e2.firebaseapp.com",
+      projectId: "sistema-de-vendas-4d9e2",
+      storageBucket: "sistema-de-vendas-4d9e2.firebasestorage.app",
+      messagingSenderId: "893749701737",
+      appId: "1:893749701737:web:f8758d9297f253edf286f8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Usa query parameter na root da URL ?id=<docId>&tipo=<tipoDoc>
+    const urlParams = new URLSearchParams(window.location.search);
+    const vendaId = urlParams.get('id');
+    const autoPrint = urlParams.get('autoprint'); // para suprimir a impressão se desejado ?autoprint=false
+    const tipoDoc = urlParams.get('tipo') || 'vendas';
+
+    async function init() {
+      if (!vendaId) {
+        document.getElementById('loading').innerText = 'Erro: Consulta não informada. Passe o ID da requisição.';
+        return;
+      }
+      try {
+        const docSnap = await getDoc(doc(db, tipoDoc, vendaId));
+        if (!docSnap.exists()) {
+          document.getElementById('loading').innerText = 'Erro: Transação não encontrada ou foi estornada/excluída.';
+          return;
+        }
+
+        const venda = docSnap.data();
+
+        const tituloPrincipal = tipoDoc === 'orcamentos' ? 'ORÇAMENTO' : 'DOCUMENTO AUXILIAR';
+        const docTitle = tipoDoc === 'orcamentos' ? 'Orçamento - A4' : 'Recibo de Venda - A4';
+        document.title = docTitle;
+        const hd2 = document.querySelector('.header-right h2');
+        if (hd2) hd2.textContent = tituloPrincipal;
+
+        // Renderiza Cabeçalho Estrutural
+        document.getElementById('venda-numero').textContent = String(venda.numeroVenda || venda.numero || '').padStart(6,'0');
+        const dt = venda.criadoEm?.toDate() || (venda.dataHora ? new Date(venda.dataHora) : (venda.dataCriacao ? new Date(venda.dataCriacao) : new Date()));
+        document.getElementById('venda-data').textContent = dt.toLocaleDateString('pt-BR') + ' às ' + dt.toLocaleTimeString('pt-BR');
+        document.getElementById('venda-operador').textContent = venda.operador?.nome || venda.vendedor?.nome || venda.vendedor || 'Operador Local';
+
+        /*
+         * CABEÇALHO DE IMPRESSÃO — lido da coleção "configuracoes/{lojaId}".
+         * Fluxo: operador → usuarios (lojaId) → configuracoes (cabecalho).
+         * Prioriza os dados configurados; fallback para dados da coleção "lojas".
+         */
+        if (venda.operador && venda.operador.id) {
+          try {
+            /* 1. Descobre o lojaId do operador */
+            const qUser = query(collection(db, 'usuarios'), where('uid', '==', venda.operador.id));
+            const userSnap = await getDocs(qUser);
+            if (!userSnap.empty) {
+              const uData = userSnap.docs[0].data();
+              const lojaId = uData.lojaId;
+
+              if (lojaId) {
+                /* 2. Tenta carregar o cabeçalho de configuracoes/{lojaId} */
+                const configSnap = await getDoc(doc(db, 'configuracoes', lojaId));
+                const cab = configSnap.exists() ? (configSnap.data().cabecalho || {}) : null;
+
+                /* 3. Fallback para coleção "lojas" se não houver configuração */
+                let nomeLoja = '', endLoja = '', telLoja = '', cnpjLoja = '', rodapeLoja = '', logoUrl = null;
+
+                if (cab && cab.nome) {
+                  nomeLoja   = cab.nome;
+                  endLoja    = cab.endereco || '';
+                  telLoja    = cab.telefone || '';
+                  cnpjLoja   = cab.cnpj    || '';
+                  rodapeLoja = cab.mensagemRodape || '';
+                  logoUrl    = cab.logoUrl  || null;
+                } else {
+                  const lojaSnap = await getDoc(doc(db, 'lojas', lojaId));
+                  if (lojaSnap.exists()) {
+                    const ld = lojaSnap.data();
+                    nomeLoja = ld.nome || '';
+                    endLoja  = ld.endereco || '';
+                    telLoja  = ld.telefone || '';
+                  }
+                }
+
+                /* 4. Aplica no cabeçalho A4 */
+
+                /* Logo: substitui o texto "HORTIFRUT" por imagem se disponível */
+                const headerH1 = document.querySelector('.header-left h1');
+                if (headerH1) headerH1.textContent = nomeLoja || 'HORTIFRUT';
+
+                if (logoUrl) {
+                  const logoImg = document.createElement('img');
+                  logoImg.src = logoUrl;
+                  logoImg.alt = nomeLoja;
+                  logoImg.style.cssText = 'max-height:60px; max-width:160px; object-fit:contain; margin-bottom:8px; display:block;';
+                  const headerLeft = document.querySelector('.header-left');
+                  if (headerLeft) headerLeft.insertBefore(logoImg, headerH1);
+                }
+
+                const headerP = document.querySelector('.header-left p');
+                if (headerP) {
+                  let linhas = [];
+                  if (cnpjLoja) linhas.push(`CNPJ: ${cnpjLoja}`);
+                  if (endLoja)  linhas.push(endLoja);
+                  if (telLoja)  linhas.push(telLoja);
+                  headerP.innerHTML = linhas.join('<br>');
+                }
+
+                /* Mensagem de rodapé personalizada */
+                if (rodapeLoja) {
+                  const footerEl = document.querySelector('.footer');
+                  if (footerEl) {
+                    footerEl.innerHTML = `${rodapeLoja}<br><small style="color:#aaa; font-size:11px;">Este documento não possui valor de cupom fiscal oficial.</small>`;
+                  }
+                }
+              }
+            }
+          } catch(e) { console.warn('[A4] Erro ao buscar cabeçalho da loja:', e); }
+        }
+
+
+        // Anexa identificação de fidelidade/cliente se ele informou no PDV
+        if (venda.cliente && venda.cliente.nome) {
+          document.getElementById('venda-cliente').textContent = venda.cliente.nome;
+          if (venda.cliente.id) {
+            try {
+              const clienteSnap = await getDoc(doc(db, 'clientes', venda.cliente.id));
+              if (clienteSnap.exists()) {
+                const cData = clienteSnap.data();
+                const detEl = document.getElementById('venda-cliente-detalhes');
+                if (detEl) {
+                  let str = '';
+                  const tel = cData.telefone || cData.celular || '';
+                  const docVal = cData.documento || cData.cpf || cData.cnpj || '';
+                  const logr = cData.logradouro || cData.endereco || cData.rua || '';
+                  const num = cData.numero || '';
+                  const bairro = cData.bairro || '';
+                  const cidade = cData.cidade || '';
+
+                  if (tel) str += tel + '<br>';
+                  if (docVal) str += `CPF/CNPJ: ${docVal}<br>`;
+                  
+                  let endParts = [];
+                  if (logr) endParts.push(`${logr}${num ? ', ' + num : ''}`);
+                  if (bairro) endParts.push(bairro);
+                  if (cidade) endParts.push(cidade);
+                  if (cData.uf) endParts.push(cData.uf);
+                  
+                  if (endParts.length > 0) str += endParts.join(' - ');
+                  detEl.innerHTML = str;
+                }
+              }
+            } catch(e){ console.warn(e); }
+          } else if (typeof venda.cliente === 'object' && venda.cliente.telefone) {
+            const detEl = document.getElementById('venda-cliente-detalhes');
+            if (detEl) detEl.innerHTML = venda.cliente.telefone;
+          }
+        } else if (typeof venda.cliente === 'string') {
+          document.getElementById('venda-cliente').textContent = venda.cliente;
+        }
+
+        // Renderiza Trate de Cada Linha da NF
+        const tbody = document.getElementById('itens-list');
+        (venda.itens || []).forEach(item => {
+          const tr = document.createElement('tr');
+          const formatMoeda = val => 'R$ ' + Number(val).toFixed(2).replace('.',',');
+          tr.innerHTML = `
+            <td><strong>${item.nome}</strong></td>
+            <td style="text-align: center;">${item.quantidade}</td>
+            <td style="text-align: right;">${formatMoeda(item.precoUnitario)}</td>
+            <td>${formatMoeda(item.subtotal)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        const fmt = val => 'R$ ' + Number(val).toFixed(2).replace('.',',');
+        
+        // Finaliza o Fechamento de Caixa
+        document.getElementById('venda-subtotal').textContent = fmt(venda.resumo?.subtotal || 0);
+        document.getElementById('venda-desconto').textContent = (venda.resumo?.desconto > 0 ? '-' : '') + fmt(venda.resumo?.desconto || 0);
+        document.getElementById('venda-total').textContent = fmt(venda.resumo?.total || 0);
+
+        const pagDiv = document.getElementById('pagamentos-list');
+        (venda.pagamento || []).forEach(pag => {
+          const div = document.createElement('div');
+          div.innerHTML = `&bull; ${pag.tipo}: <strong style="color: #2e7d32;">${fmt(pag.valor)}</strong>`;
+          pagDiv.appendChild(div);
+        });
+
+        document.getElementById('venda-troco').textContent = fmt(venda.troco || 0);
+
+        // Termina loading visivel e faz o spawn das div blocks de layout DOM
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        // Por Padrão A4 também invoca AutoPrint a menos que bloqueado por API url query string
+        if (autoPrint !== 'false') {
+          setTimeout(() => { window.print(); }, 900);
+        }
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('loading').innerText = 'Erro fatal de comunicação com o servidor de dados central.';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

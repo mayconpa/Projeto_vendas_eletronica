@@ -1,0 +1,61 @@
+<!-- componentes/modais/modal-opcoes-impressao.html -->
+<div class="modal-backdrop" id="modalOpcoesImpressaoBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalOpcoesImpressaoTitulo" style="max-width: 500px; width: 90%;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon"><span class="material-symbols-rounded" style="font-size: 28px; color: var(--blue-main, #2196f3);">print</span></span>
+                <div>
+                    <h2 class="modal-titulo" id="modalOpcoesImpressaoTitulo">Opções de Impressão</h2>
+                    <p class="modal-subtitulo">Escolha o formato desejado</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalOpcoesImpressao" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <div class="modal-body" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+            <button type="button" class="btn-acao-impressao" id="btnImprimirOpcaoA4" style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface, #f5f5f5); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                <span class="material-symbols-rounded" style="font-size: 32px; color: #607d8b;">description</span>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 16px; color: var(--text-primary);">Imprimir A4</div>
+                    <div style="font-size: 13px; color: var(--text-muted);">Formato padrão para folhas grandes</div>
+                </div>
+            </button>
+
+            <button type="button" class="btn-acao-impressao" id="btnImprimirOpcaoA5" style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface, #f5f5f5); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                <span class="material-symbols-rounded" style="font-size: 32px; color: #9c27b0;">post_add</span>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 16px; color: var(--text-primary);">Imprimir A5</div>
+                    <div style="font-size: 13px; color: var(--text-muted);">Metade de uma folha A4</div>
+                </div>
+            </button>
+
+            <button type="button" class="btn-acao-impressao" id="btnImprimirOpcaoCupom" style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface, #f5f5f5); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                <span class="material-symbols-rounded" style="font-size: 32px; color: #ff9800;">receipt_long</span>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 16px; color: var(--text-primary);">Imprimir Cupom</div>
+                    <div style="font-size: 13px; color: var(--text-muted);">Bobina térmica (80mm ou similar)</div>
+                </div>
+            </button>
+
+            <button type="button" class="btn-acao-impressao" id="btnEnviarOpcaoWhatsApp" style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface, #f5f5f5); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                <span class="material-symbols-rounded" style="font-size: 32px; color: #4caf50;">send</span>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 16px; color: var(--text-primary);">Enviar via WhatsApp</div>
+                    <div style="font-size: 13px; color: var(--text-muted);">Gerar link ou mensagem da venda</div>
+                </div>
+            </button>
+            <style>
+                .btn-acao-impressao:hover {
+                    border-color: var(--blue-main, #2196f3) !important;
+                    background: #f0f8ff !important;
+                }
+            </style>
+        </div>
+
+        <div class="modal-footer" style="padding: 20px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end;">
+            <button type="button" class="btn-modal-cancelar" id="btnCancelarOpcoesImpressao" style="padding: 10px 24px; font-weight: 600; border-radius: 8px;">Cancelar</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+<!-- produtos.html — Gerenciamento de Produtos -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Produtos</h2>
+        <p class="section-subtitle">Gerencie o catálogo de frutas, verduras e legumes</p>
+    </div>
+    <button class="btn-primary" onclick="window.abrirModalProduto()" aria-label="Adicionar novo produto">
+        <span class="material-symbols-rounded">add</span>
+        Novo Produto
+    </button>
+</div>
+
+<!-- Grade de produtos (populada via JS) -->
+<div class="products-grid">
+    <div class="stores-loading" style="grid-column: 1/-1;">
+        <svg class="stores-spinner" viewBox="22 22 44 44">
+            <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+            <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4" stroke-dasharray="80 200"
+                stroke-dashoffset="0" />
+        </svg>
+        <p>Carregando catálogo...</p>
+    </div>
+</div>
+
+<!-- Container do Modal -->
+<div id="modalProdutoContainer"></div>

@@ -1,0 +1,103 @@
+<!-- componentes/modais/modal-visualizar-venda.html -->
+<div class="modal-backdrop" id="modalVisualizarVendaBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalVisualizarVendaTitulo" style="max-width: 800px; width: 90%; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon"><span class="material-symbols-rounded" style="font-size: 32px; color: var(--green-main);">receipt_long</span></span>
+                <div>
+                    <h2 class="modal-titulo" id="modalVisualizarVendaTitulo">Detalhes da Venda</h2>
+                    <p class="modal-subtitulo" id="modalVisualizarVendaSubtitulo">Carregando...</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalVisualizarVenda" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <div class="modal-body" style="overflow-y: auto; padding: 24px; flex-grow: 1;">
+            
+            <div class="grid-2 mb-20" style="gap: 16px; margin-bottom: 32px;">
+                <div class="modal-campo" style="margin-bottom: 0;">
+                    <label class="modal-label" style="margin-bottom: 6px;">Data e Hora</label>
+                    <div id="vendaDetalheData" style="font-size: 15px; font-weight: 500; padding: 12px; background: var(--input-bg, #f9f9f9); border-radius: 8px; border: 1px solid var(--border);">-</div>
+                </div>
+                <div class="modal-campo" style="margin-bottom: 0;">
+                    <label class="modal-label" style="margin-bottom: 6px;">Cliente</label>
+                    <div id="vendaDetalheCliente" style="font-size: 15px; font-weight: 500; padding: 12px; background: var(--input-bg, #f9f9f9); border-radius: 8px; border: 1px solid var(--border);">-</div>
+                </div>
+                <div class="modal-campo" style="margin-bottom: 0;">
+                    <label class="modal-label" style="margin-bottom: 6px;">Vendedor/Caixa</label>
+                    <div id="vendaDetalheVendedor" style="font-size: 15px; font-weight: 500; padding: 12px; background: var(--input-bg, #f9f9f9); border-radius: 8px; border: 1px solid var(--border);">-</div>
+                </div>
+                <div class="modal-campo" style="margin-bottom: 0;">
+                    <label class="modal-label" style="margin-bottom: 6px;">Status Atual</label>
+                    <div id="vendaDetalheStatus" style="font-size: 15px; font-weight: 500; padding: 12px; background: var(--input-bg, #f9f9f9); border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center;">-</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; color: var(--text-primary);">Itens da Venda</h3>
+            
+            <div class="table-wrapper mb-20" style="margin-bottom: 32px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
+                <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                    <thead style="background: var(--surface, #f5f5f5);">
+                        <tr>
+                            <th style="padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Cód.</th>
+                            <th style="padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Produto</th>
+                            <th style="padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Qtd</th>
+                            <th style="padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; text-align: right;">Preço Un.</th>
+                            <th style="padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; text-align: right;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vendaDetalheItensBody">
+                        <!-- Preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 32px;">
+                <div style="background: var(--surface, #f9f9f9); padding: 24px; border-radius: 12px; border: 1px solid var(--border); min-width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span style="color: var(--text-muted); font-weight: 500; font-size: 15px;">Subtotal:</span>
+                        <span id="vendaDetalheSubtotalValor" style="font-weight: 600; font-size: 15px;">R$ 0,00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                        <span style="color: var(--text-muted); font-weight: 500; font-size: 15px;">Desconto:</span>
+                        <span id="vendaDetalheDescontoValor" style="color: var(--red, #e53935); font-weight: 600; font-size: 15px;">R$ 0,00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 22px; border-top: 2px dashed var(--border); padding-top: 16px; align-items: center;">
+                        <span>Total:</span>
+                        <span id="vendaDetalheTotalValor" style="color: var(--green-main); font-size: 24px;">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--surface, #f9f9f9); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+                <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Atualizar Status</h3>
+                <div class="modal-campo" style="margin-bottom: 0;">
+                    <div style="display: flex; gap: 12px; align-items: center; max-width: 400px;">
+                        <select id="vendaNovoStatus" class="modal-input modal-select" style="flex: 1; height: 44px; margin-bottom: 0;">
+                            <option value="FINALIZADA">FINALIZADA</option>
+                            <option value="PENDENTE">PENDENTE</option>
+                            <option value="CANCELADA">CANCELADA</option>
+                        </select>
+                        <button type="button" class="btn-primary" id="btnSalvarStatusVenda" style="height: 44px; padding: 0 20px; white-space: nowrap;">
+                            <span class="material-symbols-rounded" style="font-size: 20px;">save</span> Salvar Status
+                        </button>
+                    </div>
+                </div>
+                <!-- Feedback -->
+                <div class="modal-feedback" id="modalVisualizarVendaFeedback" role="alert" aria-live="polite" style="margin-top: 12px;"></div>
+            </div>
+            
+        </div>
+
+        <div class="modal-footer" style="padding: 20px 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" class="btn-primary" id="btnImprimirVenda" style="background: var(--blue-main, #2196f3); border-radius: 8px;">
+                    <span class="material-symbols-rounded">print</span> Imprimir
+                </button>
+            </div>
+            <button type="button" class="btn-modal-cancelar" id="btnCancelarVisualizarVenda" style="padding: 10px 24px; font-weight: 600; border-radius: 8px;">Fechar</button>
+        </div>
+    </div>
+</div>

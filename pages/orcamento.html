@@ -1,0 +1,255 @@
+<!-- orcamento.html — Gerenciamento de Orçamentos -->
+<div class="section-header page-header">
+    <div>
+        <h2 class="section-title">Orçamentos</h2>
+        <p class="section-subtitle">Acompanhe e crie orçamentos para seus clientes</p>
+    </div>
+    <button class="btn-primary" onclick="abrirModalNovoOrcamento()" aria-label="Novo Orçamento">
+        <span class="material-symbols-rounded">add</span>
+        Novo Orçamento
+    </button>
+</div>
+
+<!-- Filtros de data — mesmo layout que vendas.html -->
+<div class="filter-bar" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:20px; background:var(--surface); padding:16px; border-radius:12px; border:1px solid var(--border);">
+    <div style="display:flex; gap:8px;">
+        <button class="btn-filter-shortcut active" id="btnFiltroHojeOrc" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:var(--green-main); color:#fff; font-size:13px; font-weight:500; cursor:pointer;">Hoje</button>
+        <button class="btn-filter-shortcut" id="btnFiltroSemanaOrc" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text); font-size:13px; font-weight:500; cursor:pointer;">Semana</button>
+        <button class="btn-filter-shortcut" id="btnFiltroMesOrc" style="padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--text); font-size:13px; font-weight:500; cursor:pointer;">Mês</button>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <div style="display:flex; align-items:center; gap:8px; font-size:13px;">
+        <label for="filtroDataInicioOrc" style="font-weight:500;">De:</label>
+        <input type="date" id="filtroDataInicioOrc" class="modal-input" style="padding:6px; font-size:13px; width:auto; border-radius:6px; height:auto;">
+
+        <label for="filtroDataFimOrc" style="font-weight:500; margin-left:8px;">Ate:</label>
+        <input type="date" id="filtroDataFimOrc" class="modal-input" style="padding:6px; font-size:13px; width:auto; border-radius:6px; height:auto;">
+
+        <button class="btn-primary" id="btnFiltrarDatasOrc" style="padding:6px 12px; font-size:13px; margin-left:4px;">
+            <span class="material-symbols-rounded" style="font-size:18px;">search</span>
+            Buscar
+        </button>
+    </div>
+</div>
+
+<div class="grid-4 mb-20">
+    <div class="stat-card">
+        <div class="stat-icon blue"><span class="material-symbols-rounded">request_quote</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Aprovados</span>
+            <span class="stat-value" data-kpi="aprovados">0</span>
+            <span class="stat-sub">no período</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon amber"><span class="material-symbols-rounded">pending_actions</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Pendentes</span>
+            <span class="stat-value" data-kpi="pendentes">0</span>
+            <span class="stat-sub">Aguardando Cliente</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-rounded">attach_money</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Conversão</span>
+            <span class="stat-value" data-kpi="conversao">—</span>
+            <span class="stat-sub">dos orçamentos</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple"><span class="material-symbols-rounded">cancel</span></div>
+        <div class="stat-info">
+            <span class="stat-label">Rejeitados</span>
+            <span class="stat-value" data-kpi="rejeitados">0</span>
+            <span class="stat-sub">no período</span>
+        </div>
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Nº Orçamento</th>
+                <th>Cliente</th>
+                <th>Vendedor</th>
+                <th>Data Criação</th>
+                <th>Validade</th>
+                <th>Valor Total</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="lista-orcamentos-tabela">
+            <tr>
+                <td colspan="8" style="text-align: center; padding: 20px;">Carregando orçamentos...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL: NOVO ORÇAMENTO -->
+<!-- ========================================== -->
+<div class="modal-backdrop" id="modal-novo-orcamento">
+    <div class="modal-box" style="max-width: 1100px; width: 95%;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="material-symbols-rounded modal-icon" style="color:var(--green-main);">text_snippet</span>
+                <div>
+                    <div class="modal-titulo">Criar Novo Orçamento</div>
+                </div>
+            </div>
+            <button class="modal-fechar" onclick="fecharModalNovoOrcamento()" aria-label="Fechar Modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+        <div class="modal-body" style="padding: 15px;">
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                
+                <!-- TOP BAR: Busca e Cliente -->
+                <div style="display: grid; grid-template-columns: 1fr 350px; gap: 15px; align-items: start;">
+                    
+                    <!-- COLUNA ESQUERDA (BUSCA DE PRODUTOS) -->
+                    <div class="orcamento-painel-esq" style="position: relative;">
+                        <div style="position: relative; width: 100%;">
+                            <span class="material-symbols-rounded" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; pointer-events: none;">search</span>
+                            <input type="text" id="busca-produto-orcamento" class="modal-input" placeholder="Buscar produto..." autocomplete="off" style="width:100%; padding-left: 40px; height: 44px;">
+                        </div>
+                        
+                        <!-- DROPDOWN DE RESULTADOS (Posição Absoluta) -->
+                        <div id="wrapper-resultado-busca" style="position: absolute; top: calc(100% + 5px); left: 0; right: 0; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: var(--shadow-md); background: #fff; z-index: 200; display: none; overflow: hidden;">
+                            <div id="resultado-busca-orcamento" style="overflow-y: auto; max-height: 350px;">
+                                <!-- Resultados caem aqui -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUNA DIREITA (CLIENTE VINCULADO) -->
+                    <div class="orcamento-painel-dir">
+                        <div id="card-cliente-orc" style="border: 1.5px dashed var(--border-color); border-radius: 10px; padding: 10px 14px; background: var(--bg-color); display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 10px; transition: border-color .2s, background .2s;">
+                            <div style="display: flex; align-items: center; gap: 10px; flex:1; min-width:0;">
+                                <div id="avatar-cliente-orc" style="width:36px;height:36px;background:var(--border-color);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-shrink:0;">
+                                    <span class="material-symbols-rounded" style="font-size: 18px;">person</span>
+                                </div>
+                                <div style="min-width:0;">
+                                    <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:600; letter-spacing:.4px;">Cliente vinculado</div>
+                                    <div id="lbl-cliente-orcamento" style="font-size:13px; font-weight:600; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Nenhum selecionado</div>
+                                </div>
+                            </div>
+                            <button id="btn-buscar-cliente-orc" onclick="abrirModalBuscaClienteOrcamento()" style="padding: 6px 12px; font-size: 12px; font-weight:600; border-radius:20px; border:1.5px solid var(--green-main); background:transparent; color:var(--green-main); cursor:pointer; white-space:nowrap; transition:all .15s;">
+                                <span style="display:flex;align-items:center;gap:4px;"><span class="material-symbols-rounded" style="font-size:14px;">person_search</span> Selecionar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- LINHA INFERIOR: CARRINHO (FULL WIDTH) -->
+                <div style="flex: 1; border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; background: var(--card-bg); display:flex; flex-direction:column; min-height: 250px;">
+                    <div class="table-wrapper" style="overflow-y: auto; max-height: 300px; border: none; border-radius: 0;">
+                        <table style="width: 100%;">
+                            <thead style="position: sticky; top: 0; z-index: 10; padding: 0;">
+                                <tr>
+                                    <th style="padding-left: 20px;">Produto</th>
+                                    <th style="text-align: center; width: 100px;">Qtd</th>
+                                    <th style="text-align: right; width: 130px;">Subtotal</th>
+                                    <th style="text-align: center; width: 60px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-itens-orcamento">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                        Nenhum item adicionado ao orçamento.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- TOTAIS NO RODAPÉ DO CARRINHO -->
+                    <div style="margin-top: auto; padding: 15px 20px; background: var(--bg-color); border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; align-items: center; gap: 30px;">
+                        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px;">
+                            <span style="color: var(--text-muted);">Subtotal</span>
+                            <span id="orc-subtotal" style="font-weight: 500;">R$ 0,00</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px;">
+                            <span style="color: var(--text-muted);">Desconto (R$)</span>
+                            <input type="number" id="orc-desconto" value="0.00" step="0.01" min="0" style="width: 80px; text-align: right; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 4px;">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px; font-size: 18px; font-weight: 700; color: var(--primary-color);">
+                            <span>Total</span>
+                            <span id="orc-total">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
+            <div style="font-size: 12px; color: var(--text-muted);">
+                Os orçamentos têm validade padrão de 5 dias.
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="btn" onclick="fecharModalNovoOrcamento()" style="padding: 8px 16px; background-color: #ffebee; color: var(--danger-color); border: none; border-radius: 8px; font-weight: 500; cursor: pointer; transition: background 0.2s;">Cancelar</button>
+                <button class="btn-primary" id="btn-abrir-pgto-orcamento" onclick="abrirModalPagamentoOrcamento()" style="padding: 8px 16px;"><span class="material-symbols-rounded">navigate_next</span> Continuar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL: PAGAMENTO DO ORÇAMENTO -->
+<!-- ========================================== -->
+<div class="modal-overlay" id="modal-pagamento-orcamento" style="display:none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(4px);">
+    <div class="modal-cobranca-card" style="background: var(--card-bg); border-radius: 16px; width: 100%; max-width: 480px; padding: 24px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+            <h2 style="font-size: 18px; font-weight: 600; display:flex; align-items:center; gap:8px; margin:0;"><span class="material-symbols-rounded" style="color:var(--primary-color);">point_of_sale</span> Pagamento e Desconto</h2>
+            <button onclick="fecharModalPagamentoOrcamento()" style="border:none; background:transparent; cursor:pointer; color:var(--text-muted);"><span class="material-symbols-rounded">close</span></button>
+        </div>
+
+        <div style="text-align: center; margin: 10px 0;">
+            <div style="font-size: 14px; color: var(--text-muted);">Subtotal</div>
+            <div id="pagamento-orc-subtotal" style="font-size: 26px; font-weight: 700; color: var(--text-color);">R$ 0,00</div>
+        </div>
+
+        <div>
+            <p style="font-size: 13px; font-weight: 600; color: var(--text-color); margin: 0 0 10px 0;">Forma de Pagamento Prevista</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="payment-option-orc" data-tipo="DINHEIRO" onclick="selecionarFormaPagamentoOrc(this, 'DINHEIRO')" style="padding: 12px; border: 2px solid var(--border-color); border-radius: 12px; background: transparent; display:flex; align-items:center; gap:8px; cursor:pointer; transition: all 0.2s;">
+                    <span class="material-symbols-rounded">payments</span> Dinheiro
+                </button>
+                <button class="payment-option-orc" data-tipo="PIX" onclick="selecionarFormaPagamentoOrc(this, 'PIX')" style="padding: 12px; border: 2px solid var(--border-color); border-radius: 12px; background: transparent; display:flex; align-items:center; gap:8px; cursor:pointer; transition: all 0.2s;">
+                    <span class="material-symbols-rounded">pix</span> PIX
+                </button>
+                <button class="payment-option-orc" data-tipo="DEBITO" onclick="selecionarFormaPagamentoOrc(this, 'DEBITO')" style="padding: 12px; border: 2px solid var(--border-color); border-radius: 12px; background: transparent; display:flex; align-items:center; gap:8px; cursor:pointer; transition: all 0.2s;">
+                    <span class="material-symbols-rounded">credit_card</span> Débito
+                </button>
+                <button class="payment-option-orc" data-tipo="CREDITO" onclick="selecionarFormaPagamentoOrc(this, 'CREDITO')" style="padding: 12px; border: 2px solid var(--border-color); border-radius: 12px; background: transparent; display:flex; align-items:center; gap:8px; cursor:pointer; transition: all 0.2s;">
+                    <span class="material-symbols-rounded">credit_score</span> Crédito
+                </button>
+            </div>
+            <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">* Dinheiro e PIX aplicam 5% de desconto automático.</p>
+        </div>
+
+        <div style="background: var(--bg-color); border-radius: 12px; padding: 15px; border: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="font-size: 14px; font-weight: 500;">Desconto Livre (%)</span>
+                <input type="number" id="pagamento-orc-desconto" value="0" step="0.5" min="0" max="100" style="width: 100px; text-align: right; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; font-weight: 600;" oninput="atualizarTotalFinalOrcamento()">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-color); padding-top: 10px;">
+                <span style="font-size: 16px; font-weight: 700;">Total Final</span>
+                <span id="pagamento-orc-total" style="font-size: 20px; font-weight: 700; color: var(--primary-color);">R$ 0,00</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 10px;">
+            <button class="btn" onclick="fecharModalPagamentoOrcamento()" style="flex:1; padding: 12px; border-radius: 8px; font-weight: 600;">Voltar</button>
+            <button class="btn-primary" id="btn-finalizar-orcamento" onclick="salvarOrcamento()" style="flex:1; padding: 12px; border-radius: 8px; font-weight: 600;"><span class="material-symbols-rounded">check_circle</span> Salvar Orçamento</button>
+        </div>
+    </div>
+</div>
+

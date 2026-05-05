@@ -1,0 +1,100 @@
+<!--
+  modal-categoria.html — Modal de cadastro de nova categoria
+  Carregado via fetch() pelo script.js. NÃO contém <html>/<head>/<body>.
+-->
+<div class="modal-backdrop" id="modalCategoriaBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalCategoriaTitulo">
+
+        <!-- ── Cabeçalho ── -->
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">🏷️</span>
+                <div>
+                    <h2 class="modal-titulo" id="modalCategoriaTitulo">Nova Categoria</h2>
+                    <p class="modal-subtitulo">Preencha os dados da categoria</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalCategoria" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <!-- ── Formulário ── -->
+        <form class="modal-form" id="formNovaCategoria" novalidate>
+
+            <!-- Nome da categoria -->
+            <div class="modal-campo">
+                <label class="modal-label" for="categoriaNome">
+                    <span class="material-symbols-rounded">label</span>
+                    Nome <span class="campo-obrigatorio">*</span>
+                </label>
+                <input type="text" id="categoriaNome" class="modal-input" placeholder="Ex: Frutas Tropicais"
+                    maxlength="60" required />
+            </div>
+
+            <!-- Foto: upload direto para o Firebase Storage -->
+            <div class="modal-campo">
+                <label class="modal-label" for="categoriaFoto">
+                    <span class="material-symbols-rounded">image</span>
+                    Foto da categoria
+                </label>
+
+                <!-- Área de drop / clique para selecionar arquivo -->
+                <div class="upload-area" id="uploadArea">
+                    <!-- Preview da imagem escolhida -->
+                    <img id="fotoPreview" class="upload-preview" src="" alt="Preview" hidden />
+
+                    <!-- Ícone e texto padrão (escondidos quando há preview) -->
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <span class="material-symbols-rounded upload-icon">add_photo_alternate</span>
+                        <p class="upload-texto">Clique ou arraste uma imagem aqui</p>
+                        <p class="upload-hint">PNG, JPG ou WEBP · máx 2 MB</p>
+                    </div>
+
+                    <input type="file" id="categoriaFoto" accept="image/png,image/jpeg,image/webp" class="upload-input"
+                        aria-label="Selecionar foto da categoria" />
+                </div>
+
+                <!-- Barra de progresso do upload -->
+                <div class="upload-progress-bar" id="uploadProgressBar" hidden>
+                    <div class="upload-progress-fill" id="uploadProgressFill"></div>
+                </div>
+                <p class="upload-status" id="uploadStatus"></p>
+            </div>
+
+            <!-- Status da categoria -->
+            <div class="modal-campo">
+                <label class="modal-label" for="categoriaStatus">
+                    <span class="material-symbols-rounded">toggle_on</span>
+                    Status <span class="campo-obrigatorio">*</span>
+                </label>
+                <select id="categoriaStatus" class="modal-input modal-select" required>
+                    <option value="Ativa" selected>✅ Ativa</option>
+                    <option value="Inativa">🔴 Inativa</option>
+                </select>
+            </div>
+
+            <!-- Feedback de erro / sucesso -->
+            <div class="modal-feedback" id="modalCategoriaFeedback" role="alert" aria-live="polite"></div>
+
+            <!-- Rodapé com botões -->
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarCategoria">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarCategoria">
+                    <span class="btn-salvar-icone">
+                        <span class="material-symbols-rounded">save</span>
+                    </span>
+                    <span class="btn-salvar-texto">Salvar Categoria</span>
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4"
+                            stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+
+        </form><!-- /#formNovaCategoria -->
+    </div><!-- /.modal-box -->
+</div><!-- /.modal-backdrop -->

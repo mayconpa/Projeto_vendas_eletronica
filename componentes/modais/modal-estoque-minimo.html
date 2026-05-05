@@ -1,0 +1,58 @@
+<!-- componentes/modais/modal-estoque-minimo.html -->
+<div class="modal-backdrop" id="modalEstoqueMinimoBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 450px;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="modal-icon">warning</span>
+                <div>
+                    <h2 class="modal-titulo">Definir Estoque Mínimo</h2>
+                    <p class="modal-subtitulo" id="estoqueMinimoProdutoNome">Produto: -</p>
+                </div>
+            </div>
+            <button class="modal-fechar" id="btnFecharModalEstoqueMinimo" aria-label="Fechar modal">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+
+        <form class="modal-form" id="formEstoqueMinimo" novalidate>
+            <input type="hidden" id="estoqueMinimoProdutoId" />
+            
+            <div class="modal-grid">
+                <!-- Loja -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="estoqueMinimoLojaId">
+                        <span class="material-symbols-rounded">storefront</span>
+                        Loja <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <select id="estoqueMinimoLojaId" class="modal-input modal-select" required>
+                        <option value="" disabled selected>Selecione uma loja...</option>
+                    </select>
+                </div>
+
+                <!-- Quantidade Mínima -->
+                <div class="modal-campo col-12">
+                    <label class="modal-label" for="estoqueMinimoQtd">
+                        <span class="material-symbols-rounded">low_priority</span>
+                        Estoque Mínimo de Alerta <span class="campo-obrigatorio">*</span>
+                    </label>
+                    <input type="number" id="estoqueMinimoQtd" class="modal-input" step="0.001" min="0" placeholder="Ex: 5" required />
+                    <p style="font-size:11px; color:#666; margin-top:6px;">Quando o estoque desta loja atingir este limite, o status do produto será marcado como "Baixo". O padrão é 0 se você não registrar nada.</p>
+                </div>
+            </div>
+
+            <div class="modal-feedback" id="modalEstoqueMinimoFeedback" role="alert" aria-live="polite"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancelar" id="btnCancelarEstoqueMinimo">Cancelar</button>
+                <button type="submit" class="btn-modal-salvar" id="btnSalvarEstoqueMinimo">
+                    <span class="btn-salvar-icone"><span class="material-symbols-rounded">save</span></span>
+                    <span class="btn-salvar-texto">Salvar Mínimo</span>
+                    <svg class="btn-circular-spinner" viewBox="22 22 44 44" aria-hidden="true" focusable="false">
+                        <circle class="spinner-trilha" cx="44" cy="44" r="20" fill="none" stroke-width="4" />
+                        <circle class="spinner-arco" cx="44" cy="44" r="20" fill="none" stroke-width="4" stroke-dasharray="80 200" stroke-dashoffset="0" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
